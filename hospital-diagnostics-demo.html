@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArogyaCare Hospital &amp; Diagnostics | Doddaballapura, Karnataka</title>
+  <meta name="description" content="ArogyaCare Hospital & Diagnostics in Doddaballapura Taluk, Karnataka (Est. 2012). Multi-specialty hospital care, CT scans, ultrasound & color Doppler, digital X-ray, ECG, computerized lab, and preventive health packages." />
+  <meta property="og:title" content="ArogyaCare Hospital & Diagnostics — Complete Care Under One Roof" />
+  <meta property="og:description" content="Hospital care, CT scans, Ultrasound & Color Doppler, Digital X-Ray, ECG, Computerized Lab & Health Checkup Packages in Doddaballapura, Karnataka." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- JSON-LD Hospital / DiagnosticLab Schema -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Hospital",
+    "name": "ArogyaCare Hospital & Diagnostics",
+    "foundingDate": "2012",
+    "description": "Local hospital and diagnostic center in Doddaballapura combining clinical care, imaging (CT scans, ultrasound, color Doppler, digital X-ray, ECG) and computerized pathology under one roof.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Doddaballapura Taluk",
+      "addressRegion": "Karnataka",
+      "addressCountry": "IN"
+    },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.2",
+      "reviewCount": "171"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      /* Exact Blue Palette */
+      --navy-950: #021024;
+      --navy-800: #052659;
+      --blue-500: #5483B3;
+      --blue-300: #7DA0CA;
+      --ice-100: #C1E8FF;
+
+      /* Derived Surfaces */
+      --bg: #eff6fc;
+      --surface: #ffffff;
+      --ink: #021024;
+      --muted: #465d78;
+      --wa: #16a34a;
+      --amber-bg: #fef3c7;
+      --amber-ink: #92400e;
+
+      /* Glassmorphism */
+      --glass-bg: rgba(255, 255, 255, 0.68);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 14px 38px rgba(2, 16, 36, 0.09);
+
+      /* Claymorphism */
+      --clay-bg: linear-gradient(145deg, #ffffff 0%, #eaf4ff 100%);
+      --clay-shadow:
+        12px 12px 26px rgba(5, 38, 89, 0.10),
+        -8px -8px 20px rgba(255, 255, 255, 0.96),
+        inset 3px 3px 7px rgba(255, 255, 255, 0.92),
+        inset -3px -3px 8px rgba(84, 131, 179, 0.14);
+      --clay-btn-shadow:
+        0 10px 22px rgba(5, 38, 89, 0.24),
+        inset 0 2px 4px rgba(193, 232, 255, 0.48),
+        inset 0 -3px 6px rgba(2, 16, 36, 0.30);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.56;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+    }
+    body.intro-active { overflow: hidden; }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* =======================================================
+       CREATIVE OPENING LANDING ANIMATION (ECG + CURTAIN)
+       ======================================================= */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at 50% 35%, #0a3470 0%, var(--navy-800) 45%, var(--navy-950) 100%);
+      color: #fff;
+      transition: transform 0.85s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.6s ease;
+    }
+    .intro-overlay.done {
+      transform: translateY(-100%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    .intro-orb {
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(193, 232, 255, 0.25), transparent 70%);
+      filter: blur(45px);
+      animation: introPulse 2.4s ease-in-out infinite;
+    }
+    @keyframes introPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.55; }
+      50% { transform: scale(1.12); opacity: 0.9; }
+    }
+    .intro-card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 36px 40px;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(193, 232, 255, 0.28);
+      box-shadow: 0 28px 60px rgba(2, 16, 36, 0.45);
+      max-width: 440px;
+      width: calc(100% - 32px);
+    }
+    .intro-emblem {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 18px;
+      border-radius: 22px;
+      background: linear-gradient(145deg, var(--ice-100), #ffffff);
+      color: var(--navy-800);
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      box-shadow:
+        0 14px 30px rgba(2, 16, 36, 0.4),
+        inset 3px 3px 6px #ffffff,
+        inset -3px -3px 8px rgba(84, 131, 179, 0.35);
+      animation: emblemPop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes emblemPop {
+      0% { transform: scale(0.4) rotate(-14deg); opacity: 0; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+    .ecg-svg {
+      width: 240px;
+      height: 46px;
+      margin: 0 auto 14px;
+      overflow: visible;
+    }
+    .ecg-path {
+      fill: none;
+      stroke: var(--ice-100);
+      stroke-width: 3;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      filter: drop-shadow(0 0 8px rgba(193, 232, 255, 0.85));
+      animation: drawEcg 1.5s ease-in-out forwards;
+    }
+    @keyframes drawEcg {
+      to { stroke-dashoffset: 0; }
+    }
+    .intro-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeSlideUp 0.6s 0.35s ease forwards;
+    }
+    .intro-sub {
+      font-size: 0.82rem;
+      color: var(--ice-100);
+      margin-top: 6px;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeSlideUp 0.6s 0.55s ease forwards;
+    }
+    @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .intro-bar {
+      margin: 20px auto 0;
+      width: 190px;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(193, 232, 255, 0.2);
+      overflow: hidden;
+    }
+    .intro-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--blue-300), var(--ice-100));
+      animation: fillBar 1.85s ease-in-out forwards;
+    }
+    @keyframes fillBar {
+      to { width: 100%; }
+    }
+    .intro-skip {
+      position: absolute;
+      top: 22px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(193, 232, 255, 0.3);
+      color: #fff;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Hero Stagger Entrance after Intro */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    body.hero-ready .hero-stagger { opacity: 1; transform: translateY(0); }
+    body.hero-ready .hero-stagger.d1 { transition-delay: 0.08s; }
+    body.hero-ready .hero-stagger.d2 { transition-delay: 0.18s; }
+    body.hero-ready .hero-stagger.d3 { transition-delay: 0.28s; }
+    body.hero-ready .hero-stagger.d4 { transition-delay: 0.38s; }
+
+    /* Ambient Mesh Orbs */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      opacity: 0.65;
+      animation: floatOrb 18s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 440px; height: 440px; background: var(--ice-100); top: -110px; right: -80px; }
+    .orb-2 { width: 380px; height: 380px; background: #d6e9ff; top: 40%; left: -120px; animation-delay: -5s; }
+    .orb-3 { width: 360px; height: 360px; background: rgba(125, 160, 202, 0.45); bottom: 8%; right: -90px; animation-delay: -9s; }
+    @keyframes floatOrb {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(26px, 32px, 0) scale(1.07); }
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Promo Bar */
+    .promo-bar {
+      background: linear-gradient(90deg, var(--navy-950), var(--navy-800), var(--blue-500));
+      color: #fff;
+      font-size: 0.82rem;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      text-align: center;
+    }
+    .promo-bar button {
+      background: rgba(193, 232, 255, 0.2);
+      border: 1px solid rgba(193, 232, 255, 0.35);
+      color: #fff;
+      border-radius: 999px;
+      padding: 2px 10px;
+      font-size: 0.74rem;
+      cursor: pointer;
+    }
+
+    /* Sticky Glass Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(239, 246, 252, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--glass-border);
+      transition: all 0.25s ease;
+    }
+    .navbar.scrolled {
+      background: rgba(255, 255, 255, 0.90);
+      box-shadow: 0 8px 28px rgba(2, 16, 36, 0.08);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 74px;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      background: linear-gradient(145deg, var(--navy-800), var(--blue-500));
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+      box-shadow: var(--clay-btn-shadow);
+    }
+    .brand-text strong {
+      display: block;
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-950);
+      letter-spacing: -0.02em;
+    }
+    .brand-text span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--navy-800); }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    /* Claymorphic Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-clay-primary {
+      background: linear-gradient(145deg, var(--navy-800), var(--blue-500));
+      color: #fff;
+      box-shadow: var(--clay-btn-shadow);
+    }
+    .btn-clay-primary:hover { transform: translateY(-2px); }
+    .btn-clay-light {
+      background: var(--clay-bg);
+      color: var(--navy-800);
+      box-shadow: var(--clay-shadow);
+    }
+    .btn-clay-light:hover { transform: translateY(-2px); }
+    .btn-clay-wa {
+      background: linear-gradient(145deg, #16a34a, #22c55e);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(22, 163, 74, 0.25), inset 0 2px 4px rgba(255,255,255,0.4);
+    }
+    .btn-clay-wa:hover { transform: translateY(-2px); }
+    .btn-glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--glass-border);
+      color: var(--navy-950);
+      box-shadow: var(--glass-shadow);
+    }
+
+    /* HERO SECTION */
+    .hero-section { padding: 26px 0 10px; }
+    .hero-glass {
+      position: relative;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.86) 0%, rgba(193, 232, 255, 0.45) 100%);
+      backdrop-filter: blur(18px);
+      border: 1.5px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      padding: 40px 40px 32px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 34px;
+      align-items: center;
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--ice-100);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--navy-800);
+      margin-bottom: 14px;
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+      animation: pulseDot 2s infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.25); opacity: 0.7; }
+    }
+    .hero-title {
+      font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--navy-950);
+      margin-bottom: 14px;
+    }
+    .hero-title span {
+      background: linear-gradient(90deg, var(--navy-800), var(--blue-500));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 0.98rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin-bottom: 22px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; }
+    .hero-trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+    .avatar-stack { display: inline-flex; align-items: center; }
+    .avatar-img {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      object-fit: cover;
+      margin-left: -10px;
+      background: var(--blue-300);
+    }
+    .avatar-img:first-child { margin-left: 0; }
+
+    /* Hero Right Photo Stage */
+    .hero-photo-stage {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 400px;
+      background: linear-gradient(145deg, var(--navy-800), var(--blue-500));
+      box-shadow: 0 22px 46px rgba(2, 16, 36, 0.18);
+    }
+    .hero-photo-stage > img {
+      width: 100%;
+      height: 100%;
+      min-height: 400px;
+      object-fit: cover;
+      object-position: center;
+    }
+    .hero-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2,16,36,0.06) 0%, rgba(2,16,36,0.48) 100%);
+    }
+    .floating-badges-col {
+      position: absolute;
+      right: 16px;
+      top: 16px;
+      bottom: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 12px;
+      max-width: 235px;
+      z-index: 2;
+    }
+    .float-glass-card {
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.95);
+      border-radius: 18px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      box-shadow: 0 10px 24px rgba(2, 16, 36, 0.14);
+      animation: gentleBob 5.5s ease-in-out infinite;
+    }
+    .float-glass-card:nth-child(2) { animation-delay: -1.8s; }
+    .float-glass-card:nth-child(3) { animation-delay: -3.4s; }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+    .clay-icon {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--ice-100), #ffffff);
+      color: var(--navy-800);
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      box-shadow: 5px 5px 12px rgba(5, 38, 89, 0.12), -3px -3px 8px rgba(255,255,255,0.9);
+    }
+    .float-glass-card strong { display: block; font-size: 0.82rem; color: var(--navy-950); line-height: 1.2; }
+    .float-glass-card span { font-size: 0.71rem; color: var(--muted); }
+
+    /* Quick Action Strip */
+    .quick-strip {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+    }
+    .quick-card {
+      background: var(--clay-bg);
+      border-radius: 22px;
+      padding: 18px 16px;
+      box-shadow: var(--clay-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: transform 0.18s ease;
+    }
+    .quick-card:hover { transform: translateY(-4px); }
+    .quick-card strong { font-size: 0.88rem; color: var(--navy-950); }
+    .quick-card span { font-size: 0.75rem; color: var(--muted); }
+
+    /* NUMBERS / TRUST IMPACT SECTION */
+    .numbers-band {
+      margin-top: 42px;
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 55%, var(--blue-500) 100%);
+      padding: 36px 32px;
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 48px rgba(2, 16, 36, 0.22);
+    }
+    .numbers-band::before {
+      content: "";
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(193, 232, 255, 0.24), transparent 70%);
+      top: -120px;
+      left: 28%;
+    }
+    .numbers-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .numbers-head h2 { font-size: 1.5rem; letter-spacing: -0.02em; }
+    .numbers-head p { font-size: 0.88rem; color: var(--ice-100); opacity: 0.9; }
+    .numbers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      position: relative;
+      z-index: 1;
+    }
+    .stat-glass-card {
+      background: rgba(255, 255, 255, 0.11);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(193, 232, 255, 0.28);
+      border-radius: 24px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.22s ease, background 0.22s ease;
+    }
+    .stat-glass-card:hover { transform: translateY(-4px); background: rgba(255, 255, 255, 0.17); }
+    .stat-medallion {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, var(--ice-100), #ffffff);
+      color: var(--navy-800);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      box-shadow: 0 8px 18px rgba(2, 16, 36, 0.26), inset 2px 2px 4px #fff;
+    }
+    .stat-value {
+      font-size: clamp(1.9rem, 3vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ice-100);
+      line-height: 1.05;
+    }
+    .stat-label { font-size: 0.88rem; font-weight: 700; color: #fff; }
+    .stat-sub { font-size: 0.76rem; color: rgba(193, 232, 255, 0.82); }
+
+    /* Section Headings */
+    section { margin-top: 62px; }
+    .kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--blue-500);
+      margin-bottom: 6px;
+    }
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.55rem, 2.7vw, 2.2rem);
+      letter-spacing: -0.02em;
+      color: var(--navy-950);
+    }
+    .sec-head p { font-size: 0.92rem; color: var(--muted); max-width: 520px; }
+
+    /* HOSPITAL CAMPUS BANNER (Anaverse style Exterior Showcase) */
+    .campus-card {
+      border-radius: 30px;
+      background: var(--clay-bg);
+      box-shadow: var(--clay-shadow);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: stretch;
+    }
+    .campus-photo {
+      position: relative;
+      min-height: 330px;
+      background: var(--navy-800);
+    }
+    .campus-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .campus-badge {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      background: rgba(2, 16, 36, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(193, 232, 255, 0.35);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 16px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .campus-body {
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .campus-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 6px;
+    }
+    .campus-mini {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--ice-100);
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-size: 0.8rem;
+    }
+    .campus-mini strong { display: block; color: var(--navy-800); font-size: 0.88rem; }
+
+    /* SERVICES CATALOG */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill-tab {
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--clay-bg);
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: var(--clay-shadow);
+      transition: all 0.16s ease;
+    }
+    .pill-tab.active {
+      background: linear-gradient(145deg, var(--navy-800), var(--blue-500));
+      color: #fff;
+      box-shadow: var(--clay-btn-shadow);
+    }
+    .search-glass {
+      width: 100%;
+      max-width: 320px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--glass-border);
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      font-size: 0.88rem;
+      color: var(--ink);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .svc-clay-card {
+      background: var(--clay-bg);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--clay-shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease;
+    }
+    .svc-clay-card:hover { transform: translateY(-5px); }
+    .svc-img-wrap {
+      position: relative;
+      height: 175px;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy-800), var(--blue-300));
+    }
+    .svc-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s ease; }
+    .svc-clay-card:hover .svc-img-wrap img { transform: scale(1.06); }
+    .svc-img-badges {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      right: 12px;
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      color: var(--navy-800);
+    }
+    .tag-fast { background: var(--amber-bg); color: var(--amber-ink); }
+    .svc-body {
+      padding: 20px 22px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 14px;
+    }
+    .svc-body h3 { font-size: 1.06rem; color: var(--navy-950); margin-bottom: 6px; }
+    .svc-body p { font-size: 0.85rem; color: var(--muted); }
+    .svc-meta { margin-top: 8px; font-size: 0.77rem; font-weight: 700; color: var(--blue-500); }
+    .svc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid rgba(125, 160, 202, 0.25);
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* WHY CHOOSE US + HOSPITAL BUILDING + EMERGENCY CARD */
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr 0.92fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+    .mission-photo-card {
+      position: relative;
+      border-radius: 28px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 22px;
+      background: var(--navy-800);
+      box-shadow: var(--glass-shadow);
+    }
+    .mission-photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .mission-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2,16,36,0.12) 0%, rgba(2,16,36,0.75) 100%);
+    }
+    .mission-glass {
+      position: relative;
+      z-index: 2;
+      background: rgba(5, 38, 89, 0.62);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(193, 232, 255, 0.35);
+      border-radius: 20px;
+      padding: 18px;
+      color: #fff;
+    }
+    .mission-glass h4 { font-size: 1rem; margin-bottom: 5px; color: var(--ice-100); }
+    .mission-glass p { font-size: 0.82rem; color: rgba(255,255,255,0.92); }
+
+    .why-list-card { background: var(--clay-bg); border-radius: 28px; padding: 28px; box-shadow: var(--clay-shadow); }
+    .check-list { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
+    .check-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 0.88rem; font-weight: 600; color: var(--navy-950); }
+    .check-dot {
+      width: 22px; height: 22px; min-width: 22px; border-radius: 50%;
+      background: var(--ice-100); color: var(--navy-800);
+      display: grid; place-items: center; font-size: 0.72rem; font-weight: 800;
+    }
+
+    .help-card {
+      border-radius: 28px;
+      background: linear-gradient(155deg, var(--navy-950), var(--navy-800));
+      color: #fff;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 18px 36px rgba(2, 16, 36, 0.22);
+    }
+    .help-top { padding: 24px 24px 16px; }
+    .help-top h3 { font-size: 1.25rem; color: var(--ice-100); }
+    .help-top p { font-size: 0.84rem; color: rgba(255,255,255,0.84); margin-top: 6px; }
+    .help-img { height: 145px; width: 100%; object-fit: cover; opacity: 0.94; }
+
+    /* FACILITIES DARK PHOTO BAND */
+    .facilities-band {
+      border-radius: 30px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, #0a2d61 100%);
+      color: #fff;
+      padding: 36px 32px;
+    }
+    .fac-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 22px; }
+    .fac-photo-card {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      min-height: 175px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      border: 1px solid rgba(193, 232, 255, 0.25);
+      background: #0d2b57;
+    }
+    .fac-photo-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+    .fac-photo-card:hover img { transform: scale(1.07); }
+    .fac-photo-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(2,16,36,0.08) 20%, rgba(2,16,36,0.84) 100%);
+    }
+    .fac-caption { position: relative; z-index: 2; }
+    .fac-caption strong { display: block; font-size: 0.86rem; color: #fff; }
+    .fac-caption span { font-size: 0.72rem; color: var(--ice-100); }
+
+    /* HEALTH TIPS */
+    .tips-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .tip-card { background: var(--clay-bg); border-radius: 24px; overflow: hidden; box-shadow: var(--clay-shadow); display: flex; flex-direction: column; }
+    .tip-card img { width: 100%; height: 170px; object-fit: cover; }
+    .tip-body { padding: 18px 20px 22px; }
+    .tip-body h3 { font-size: 1rem; color: var(--navy-950); margin: 8px 0 6px; }
+    .tip-body p { font-size: 0.84rem; color: var(--muted); }
+
+    /* REVIEWS + FAQ */
+    .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .review-clay { background: var(--clay-bg); border-radius: 24px; padding: 24px; box-shadow: var(--clay-shadow); }
+    .stars { color: #f59e0b; letter-spacing: 2px; margin-bottom: 10px; }
+    .review-clay p { font-size: 0.88rem; color: var(--muted); }
+    .review-clay .author { margin-top: 14px; font-size: 0.8rem; font-weight: 800; color: var(--navy-950); }
+
+    .faq-list { display: grid; gap: 12px; }
+    .faq-item { background: var(--clay-bg); border-radius: 20px; box-shadow: var(--clay-shadow); overflow: hidden; }
+    .faq-q {
+      width: 100%; background: transparent; border: none; padding: 18px 22px;
+      text-align: left; font-weight: 700; font-size: 0.94rem; color: var(--navy-950);
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height 0.28s ease, padding 0.28s ease;
+      padding: 0 22px; font-size: 0.88rem; color: var(--muted);
+    }
+    .faq-item.open .faq-a { max-height: 220px; padding: 0 22px 18px; }
+    .faq-item.open .chev { transform: rotate(180deg); }
+    .chev { transition: transform 0.25s ease; }
+
+    /* BOOKING + MAP */
+    .booking-wrap {
+      border-radius: 32px;
+      background: linear-gradient(135deg, var(--navy-950) 0%, var(--navy-800) 60%, var(--blue-500) 100%);
+      padding: 36px;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 30px;
+      align-items: start;
+      box-shadow: 0 24px 50px rgba(2, 16, 36, 0.24);
+    }
+    .map-frame {
+      margin-top: 18px; width: 100%; height: 220px;
+      border: 1px solid rgba(193, 232, 255, 0.3); border-radius: 20px; background: #0a244d;
+    }
+    .form-glass {
+      background: rgba(255, 255, 255, 0.95); color: var(--ink);
+      border-radius: 26px; padding: 26px; box-shadow: 0 18px 36px rgba(2, 16, 36, 0.22);
+    }
+    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 14px; }
+    .f-group { display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem; }
+    .f-group label { font-weight: 700; color: var(--navy-950); }
+    .f-group input, .f-group select {
+      padding: 10px 12px; border-radius: 12px; border: 1.5px solid #d5e4f5; background: #f8fbff;
+    }
+    .slot-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+    .slot-pill {
+      padding: 7px 12px; border-radius: 999px; border: 1px solid var(--blue-300);
+      background: #f1f7fd; color: var(--navy-800); font-size: 0.78rem; font-weight: 700; cursor: pointer;
+    }
+    .slot-pill.selected { background: var(--navy-800); border-color: var(--navy-800); color: #fff; }
+    .full { grid-column: 1 / -1; }
+    .hp { display: none; }
+    .toast { margin-top: 14px; padding: 12px 14px; border-radius: 14px; font-size: 0.84rem; display: none; }
+
+    /* Footer */
+    footer {
+      margin-top: 56px; background: var(--navy-950);
+      color: rgba(193, 232, 255, 0.85); padding: 42px 0 28px; font-size: 0.84rem;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 24px;
+      padding-bottom: 24px; border-bottom: 1px solid rgba(193, 232, 255, 0.16);
+    }
+    .footer-grid h4 { color: #fff; margin-bottom: 10px; font-size: 0.92rem; }
+    .footer-grid ul { list-style: none; display: grid; gap: 7px; }
+    .footer-bottom {
+      margin-top: 20px; display: flex; flex-wrap: wrap; justify-content: space-between;
+      gap: 12px; font-size: 0.78rem; opacity: 0.82;
+    }
+
+    /* Floating Glass Dock */
+    .fab-dock {
+      position: fixed; right: 18px; bottom: 18px; z-index: 70;
+      display: flex; gap: 10px; padding: 8px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78); backdrop-filter: blur(14px);
+      border: 1px solid #fff; box-shadow: 0 12px 28px rgba(2, 16, 36, 0.18);
+    }
+
+    /* Scroll Reveal */
+    .reveal { opacity: 0; transform: translateY(22px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(2, 16, 36, 0.55);
+      backdrop-filter: blur(6px); display: none; place-items: center; padding: 20px;
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-card {
+      max-width: 560px; width: 100%; background: #fff; border-radius: 24px;
+      padding: 26px; box-shadow: 0 24px 50px rgba(2, 16, 36, 0.3);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .intro-overlay { display: none !important; }
+      .orb, .float-glass-card, .live-dot { animation: none !important; }
+      .reveal, .hero-stagger { opacity: 1; transform: none; transition: none; }
+    }
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hero-grid, .campus-card, .why-grid, .booking-wrap { grid-template-columns: 1fr; }
+      .quick-strip, .fac-grid { grid-template-columns: repeat(2, 1fr); }
+      .numbers-grid, .services-grid, .tips-grid, .reviews-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .hero-glass { padding: 24px 18px; }
+      .floating-badges-col { position: static; max-width: none; padding: 14px; background: rgba(2,16,36,0.38); }
+      .quick-strip, .numbers-grid, .services-grid, .fac-grid, .tips-grid, .reviews-grid, .form-grid, .footer-grid, .campus-mini-grid { grid-template-columns: 1fr; }
+      .booking-wrap { padding: 22px 16px; }
+      .search-glass { max-width: none; }
+    }
+  </style>
+</head>
+<body class="intro-active">
+  <!-- CREATIVE OPENING LANDING ANIMATION -->
+  <div class="intro-overlay" id="introOverlay" aria-label="Welcome animation">
+    <div class="intro-orb" aria-hidden="true"></div>
+    <button class="intro-skip" type="button" id="skipIntro">Skip →</button>
+    <div class="intro-card">
+      <div class="intro-emblem">+</div>
+      <svg class="ecg-svg" viewBox="0 0 260 50" aria-hidden="true">
+        <path class="ecg-path" d="M 0 26 L 65 26 L 80 26 L 90 12 L 102 42 L 116 4 L 130 44 L 142 22 L 154 26 L 260 26" />
+      </svg>
+      <div class="intro-title">ArogyaCare Hospital</div>
+      <div class="intro-sub">Hospital &amp; Advanced Diagnostics • Doddaballapura, Karnataka</div>
+      <div class="intro-bar"><div class="intro-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Offer Banner -->
+  <div class="promo-bar" id="promoBar">
+    <span data-i18n="promoText">24/7 Hospital Care, Bundled Preventive Health Checkups &amp; Same-Day Imaging Reports • Confirm live rates at reception</span>
+    <button type="button" onclick="document.getElementById('promoBar').style.display='none'">Dismiss</button>
+  </div>
+
+  <!-- Sticky Glass Navbar -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#" class="brand">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <strong data-i18n="brand">ArogyaCare Hospital</strong>
+          <span data-i18n="subBrand">Hospital &amp; Diagnostics • Doddaballapura</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#numbers">Impact</a>
+        <a href="#campus">Hospital</a>
+        <a href="#services" data-i18n="navServices">Services</a>
+        <a href="#facilities" data-i18n="navFacilities">Facilities</a>
+        <a href="#reviews" data-i18n="navReviews">Reviews</a>
+        <a href="#book" data-i18n="navBook">Book Slot</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="langToggle" class="btn btn-glass" type="button" style="padding:8px 14px;">ಕನ್ನಡ</button>
+        <a href="#book" class="btn btn-clay-primary" data-i18n="ctaTop">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO WITH HOSPITAL BUILDING & CARE PHOTO -->
+    <section class="hero-section">
+      <div class="hero-glass">
+        <div class="hero-grid">
+          <div>
+            <div class="status-pill hero-stagger d1">
+              <span class="live-dot"></span>
+              <span data-i18n="heroPill">Open 24/7 • Hospital &amp; Diagnostics in Doddaballapura Taluk, Karnataka</span>
+            </div>
+            <h1 class="hero-title hero-stagger d2" data-i18n="heroTitle">
+              Modern Hospital Care.<br /><span>Trusted Diagnostics.</span>
+            </h1>
+            <p class="hero-sub hero-stagger d3" data-i18n="heroSub">
+              Serving Doddaballapura since 2012 — combining specialist hospital care, CT scans, ultrasound &amp; color Doppler,
+              digital X-ray, ECG, computerized lab work, and preventive checkup packages under one roof at budget-friendly rates.
+            </p>
+            <div class="hero-ctas hero-stagger d4">
+              <a href="#services" class="btn btn-clay-primary" data-i18n="heroBtn1">Explore Services →</a>
+              <a id="heroWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-clay-wa">Book on WhatsApp</a>
+            </div>
+            <div class="hero-trust-row hero-stagger d4">
+              <div class="avatar-stack" aria-hidden="true">
+                <img class="avatar-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=100&q=80" alt="" />
+                <img class="avatar-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=100&q=80" alt="" />
+                <img class="avatar-img" src="https://images.unsplash.com/photo-1537368910025-700350fe46c7?auto=format&fit=crop&w=100&q=80" alt="" />
+              </div>
+              <span><strong>4.2★ (171+ Reviews)</strong> • Clean upkeep, timely reports &amp; caring doctors</span>
+            </div>
+          </div>
+
+          <div class="hero-photo-stage hero-stagger d3">
+            <img
+              src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=1200&q=80"
+              alt="Modern multi-specialty hospital exterior building"
+            />
+            <div class="hero-photo-overlay"></div>
+            <div class="floating-badges-col">
+              <div class="float-glass-card">
+                <div class="clay-icon">🏥</div>
+                <div>
+                  <strong>Hospital + Diagnostics</strong>
+                  <span>OPD, CT, USG, X-Ray &amp; Lab</span>
+                </div>
+              </div>
+              <div class="float-glass-card">
+                <div class="clay-icon">♿</div>
+                <div>
+                  <strong>100% Accessible</strong>
+                  <span>Wheelchair entry, lift &amp; parking</span>
+                </div>
+              </div>
+              <div class="float-glass-card">
+                <div class="clay-icon">⭐</div>
+                <div>
+                  <strong>4.2★ Patient Care</strong>
+                  <span>171+ local family reviews</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5-Card Quick Action Strip -->
+        <div class="quick-strip hero-stagger d4">
+          <a href="#services" class="quick-card" onclick="selectCat('Imaging & Cardiac')">
+            <div class="clay-icon">🩻</div>
+            <strong>CT &amp; Digital X-Ray</strong>
+            <span>Fast imaging slots →</span>
+          </a>
+          <a href="#services" class="quick-card" onclick="selectCat('Imaging & Cardiac')">
+            <div class="clay-icon">💓</div>
+            <strong>USG, Doppler &amp; ECG</strong>
+            <span>Cardiac &amp; scan care →</span>
+          </a>
+          <a href="#services" class="quick-card" onclick="selectCat('Lab & Pathology')">
+            <div class="clay-icon">🔬</div>
+            <strong>Lab &amp; Pathology</strong>
+            <span>Blood &amp; fluid testing →</span>
+          </a>
+          <a href="#services" class="quick-card" onclick="selectCat('Packages')">
+            <div class="clay-icon">📦</div>
+            <strong>Health Packages</strong>
+            <span>Preventive checkup panels →</span>
+          </a>
+          <a href="#book" class="quick-card">
+            <div class="clay-icon">📅</div>
+            <strong>Book OPD / Scan</strong>
+            <span>Confirm prep &amp; slot →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ANIMATED NUMBERS / TRUST IMPACT SECTION -->
+    <section id="numbers" class="numbers-band reveal" aria-label="Key hospital numbers">
+      <div class="numbers-head">
+        <div>
+          <div class="kicker" style="color:var(--ice-100);">Trusted Local Track Record</div>
+          <h2>Our Hospital &amp; Diagnostic Center in Numbers</h2>
+        </div>
+        <p>Serving families across Doddaballapura Taluk since 2012.</p>
+      </div>
+
+      <div class="numbers-grid">
+        <div class="stat-glass-card">
+          <div class="stat-medallion">🗓️</div>
+          <div class="stat-value"><span class="count-up" data-target="14" data-suffix="+">0</span></div>
+          <div class="stat-label">Years Serving Doddaballapura</div>
+          <div class="stat-sub">Established in 2012</div>
+        </div>
+        <div class="stat-glass-card">
+          <div class="stat-medallion">⭐</div>
+          <div class="stat-value"><span class="count-up" data-target="4.2" data-decimals="1" data-suffix="★">0</span></div>
+          <div class="stat-label">Patient Satisfaction</div>
+          <div class="stat-sub">Across 171+ visitor reviews</div>
+        </div>
+        <div class="stat-glass-card">
+          <div class="stat-medallion">🏥</div>
+          <div class="stat-value"><span class="count-up" data-target="6" data-suffix="+">0</span></div>
+          <div class="stat-label">Core Medical Divisions</div>
+          <div class="stat-sub">OPD, Imaging, Cardiac &amp; Lab</div>
+        </div>
+        <div class="stat-glass-card">
+          <div class="stat-medallion">♿</div>
+          <div class="stat-value"><span class="count-up" data-target="100" data-suffix="%">0</span></div>
+          <div class="stat-label">Accessible Campus</div>
+          <div class="stat-sub">Wheelchair entry, lift &amp; parking</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEDICATED HOSPITAL BUILDING & CAMPUS SECTION -->
+    <section id="campus" class="reveal">
+      <div class="campus-card">
+        <div class="campus-photo">
+          <img
+            src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=1200&q=80"
+            alt="Hospital reception, clinical corridor, and patient care wing"
+          />
+          <div class="campus-badge">🏥 Modern Hospital Wing • Doddaballapura Taluk, Karnataka</div>
+        </div>
+        <div class="campus-body">
+          <div class="kicker">About Our Hospital</div>
+          <h2 style="font-size:1.75rem;line-height:1.18;color:var(--navy-950);">Complete Hospital &amp; Diagnostic Care Under One Roof</h2>
+          <p style="font-size:0.9rem;color:var(--muted);">
+            Designed for patient comfort and rapid clinical turnaround, our hospital brings outpatient consultations,
+            modern imaging suites, and computerized pathology together in one accessible location.
+          </p>
+          <div class="campus-mini-grid">
+            <div class="campus-mini">
+              <strong>24/7 Care Desk</strong>
+              <span>Round-the-clock guidance &amp; triage</span>
+            </div>
+            <div class="campus-mini">
+              <strong>Experienced Team</strong>
+              <span>Caring physicians &amp; lab specialists</span>
+            </div>
+            <div class="campus-mini">
+              <strong>Modern Equipment</strong>
+              <span>CT, Doppler, Digital X-Ray &amp; ECG</span>
+            </div>
+            <div class="campus-mini">
+              <strong>Budget-Friendly</strong>
+              <span>Transparent front-desk test rates</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PHOTO-BASED SERVICES CATALOG -->
+    <section id="services" class="reveal">
+      <div class="kicker">Hospital &amp; Diagnostic Services</div>
+      <div class="sec-head">
+        <div>
+          <h2 data-i18n="servicesTitle">Imaging, Cardiac &amp; Pathology Under One Roof</h2>
+          <p>Filter by department or search for fasting &amp; prep instructions before your visit.</p>
+        </div>
+        <input id="searchInput" class="search-glass" type="search" placeholder="Search CT, Doppler, X-Ray, ECG, Lab..." aria-label="Search tests" />
+      </div>
+
+      <div class="filter-row">
+        <div class="pill-tabs" role="tablist">
+          <button class="pill-tab active" type="button" data-cat="All">All Services</button>
+          <button class="pill-tab" type="button" data-cat="Imaging & Cardiac">Imaging &amp; Cardiac</button>
+          <button class="pill-tab" type="button" data-cat="Lab & Pathology">Lab &amp; Pathology</button>
+          <button class="pill-tab" type="button" data-cat="Packages">Packages</button>
+        </div>
+      </div>
+
+      <div id="servicesGrid" class="services-grid"></div>
+    </section>
+
+    <!-- WHY CHOOSE US + HOSPITAL BUILDING PHOTO + SUPPORT CARD -->
+    <section id="about" class="reveal">
+      <div class="why-grid">
+        <div class="mission-photo-card">
+          <img
+            src="https://images.unsplash.com/photo-1587351021759-3e566b6af7cc?auto=format&fit=crop&w=900&q=80"
+            alt="Hospital exterior facade and main entrance"
+          />
+          <div class="mission-glass">
+            <h4>Our Mission Since 2012</h4>
+            <p>Deliver accurate hospital diagnostics, imaging, and pathology in Doddaballapura with clean upkeep and compassionate care.</p>
+          </div>
+        </div>
+
+        <div class="why-list-card">
+          <div class="kicker">Why Choose ArogyaCare Hospital</div>
+          <h2 style="font-size:1.45rem;color:var(--navy-950);">Trusted Care, Transparent Guidance</h2>
+          <ul class="check-list">
+            <li><span class="check-dot">✓</span> Polite, attentive doctors and trained diagnostic staff</li>
+            <li><span class="check-dot">✓</span> Budget-friendly pricing compared to larger city hospitals</li>
+            <li><span class="check-dot">✓</span> Timely reports across imaging and computerized pathology</li>
+            <li><span class="check-dot">✓</span> Bundled preventive health checkup panels</li>
+            <li><span class="check-dot">✓</span> Clean, wheelchair-friendly premises with elevator &amp; parking</li>
+          </ul>
+          <p style="font-size:0.78rem;color:var(--muted);margin-top:16px;">
+            Live test rates and package details are confirmed directly at the hospital reception desk.
+          </p>
+        </div>
+
+        <div class="help-card">
+          <div class="help-top">
+            <div class="kicker" style="color:var(--ice-100);">24/7 Front-Desk Support</div>
+            <h3>Need Quick Slot or Emergency Help?</h3>
+            <p>Confirm fasting hours, contrast prep, OPD timings, or home sample collection directly with reception.</p>
+            <div style="display:grid;gap:10px;margin-top:16px;">
+              <a href="tel:+918027620000" class="btn btn-clay-light">📞 Call Hospital Desk</a>
+              <a id="helpWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-clay-wa">💬 WhatsApp Reception</a>
+            </div>
+          </div>
+          <img
+            class="help-img"
+            src="https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?auto=format&fit=crop&w=800&q=80"
+            alt="Emergency hospital care and medical assistance"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- FACILITIES DARK PHOTO SHOWCASE -->
+    <section id="facilities" class="facilities-band reveal">
+      <div class="kicker" style="color:var(--ice-100);">Hospital Infrastructure &amp; Accessibility</div>
+      <h2 style="font-size:1.6rem;">Modern &amp; Accessible Facilities</h2>
+      <div class="fac-grid">
+        <div class="fac-photo-card">
+          <img src="https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=600&q=80" alt="Hospital main building and accessible entrance" />
+          <div class="fac-caption">
+            <strong>Hospital Building</strong>
+            <span>Wheelchair entry &amp; elevator</span>
+          </div>
+        </div>
+        <div class="fac-photo-card">
+          <img src="https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=600&q=80" alt="CT and imaging suite" />
+          <div class="fac-caption">
+            <strong>Imaging Suite</strong>
+            <span>CT, USG, Doppler &amp; X-Ray</span>
+          </div>
+        </div>
+        <div class="fac-photo-card">
+          <img src="https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=600&q=80" alt="Computerized pathology laboratory" />
+          <div class="fac-caption">
+            <strong>Computerized Lab</strong>
+            <span>Blood &amp; fluid pathology</span>
+          </div>
+        </div>
+        <div class="fac-photo-card">
+          <img src="https://images.unsplash.com/photo-1519494080410-f9aa76cb4283?auto=format&fit=crop&w=600&q=80" alt="Clean patient seating and waiting area" />
+          <div class="fac-caption">
+            <strong>Patient Lounge</strong>
+            <span>Clean seating &amp; washrooms</span>
+          </div>
+        </div>
+        <div class="fac-photo-card">
+          <img src="https://images.unsplash.com/photo-1506521781263-d8422e82f27a?auto=format&fit=crop&w=600&q=80" alt="Accessible visitor parking" />
+          <div class="fac-caption">
+            <strong>Visitor Parking</strong>
+            <span>Convenient on-site access</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HEALTH TIPS & PREP GUIDES -->
+    <section id="tips" class="reveal">
+      <div class="kicker">Patient Prep &amp; Wellness</div>
+      <div class="sec-head">
+        <div>
+          <h2>Diagnostic Prep &amp; Health Tips</h2>
+          <p>Quick guides to help your scan or lab test go smoothly on the first visit.</p>
+        </div>
+      </div>
+
+      <div class="tips-grid">
+        <article class="tip-card">
+          <img src="https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=700&q=80" alt="Regular health checkups and blood lab" />
+          <div class="tip-body">
+            <span class="tag">Lab Prep</span>
+            <h3>Fasting Rules Before Blood Tests</h3>
+            <p>Lipid profiles and fasting blood sugar usually need 8–12 hours of fasting (plain water is allowed). Confirm with your doctor first.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=700&q=80" alt="Ultrasound and diagnostic imaging prep" />
+          <div class="tip-body">
+            <span class="tag">Imaging Guide</span>
+            <h3>Preparing for Ultrasound &amp; CT</h3>
+            <p>Bring prior scan reports and prescriptions. Pelvic scans may require a full bladder, while contrast CT needs prior confirmation.</p>
+          </div>
+        </article>
+        <article class="tip-card">
+          <img src="https://images.unsplash.com/photo-1505751172876-fa1923c5c528?auto=format&fit=crop&w=700&q=80" alt="Preventive checkup packages" />
+          <div class="tip-body">
+            <span class="tag">Preventive Care</span>
+            <h3>Bundled Full-Body Checkup Panels</h3>
+            <p>Annual preventive panels combine thyroid, lipid, liver, and kidney markers in one morning visit at budget-friendly package rates.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PATIENT REVIEWS -->
+    <section id="reviews" class="reveal">
+      <div class="kicker">Patient Feedback • 4.2★ (171+ Reviews)</div>
+      <div class="sec-head">
+        <div>
+          <h2>What Local Families Mention</h2>
+          <p>Consistent feedback highlighting cleanliness, timely reports, fair pricing, and courteous medical staff.</p>
+        </div>
+        <a target="_blank" rel="noopener noreferrer"
+           href="https://www.google.com/maps/search/?api=1&query=Doddaballapura+Taluk+Karnataka"
+           class="btn btn-clay-light">View Location on Maps →</a>
+      </div>
+
+      <div class="reviews-grid">
+        <article class="review-clay">
+          <div class="stars">★★★★★</div>
+          <p>“Clean upkeep and timely reports. Having CT, ultrasound, X-ray, and lab tests inside one hospital makes everything stress-free.”</p>
+          <div class="author">Local Patient • Doddaballapura</div>
+        </article>
+        <article class="review-clay">
+          <div class="stars">★★★★☆</div>
+          <p>“Budget-friendly pricing compared to many city alternatives, with polite care from the doctors and reception team.”</p>
+          <div class="author">Family Visitor • Doddaballapura</div>
+        </article>
+        <article class="review-clay">
+          <div class="stars">★★★★☆</div>
+          <p>“Wheelchair-accessible entrance, elevator, and on-site parking made it very comfortable for my parents.”</p>
+          <div class="author">Verified Visitor • Karnataka</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
+      <div class="kicker">Common Questions</div>
+      <div class="sec-head">
+        <h2>Prep, Pricing &amp; Visit FAQs</h2>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item open">
+          <button class="faq-q" type="button">
+            <span>How can I check current test prices and health package rates?</span>
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a">
+            Live pricing for scans, blood tests, and bundled preventive health packages is confirmed directly at the hospital front desk via Call or WhatsApp.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Do I need to fast before my blood test or ultrasound?</span>
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a">
+            Fasting blood sugar, lipid profiles, and abdominal ultrasounds often require 8–12 hours of fasting. Pelvic ultrasounds may require a full bladder. Always confirm your doctor's specific instructions with reception.
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button">
+            <span>Is home sample collection available in Doddaballapura?</span>
+            <span class="chev">▼</span>
+          </button>
+          <div class="faq-a">
+            Use the booking form or WhatsApp button below with your test name and area in Doddaballapura to confirm current home collection availability with the front desk.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING + MAP SECTION -->
+    <section id="book" class="reveal">
+      <div class="booking-wrap">
+        <div>
+          <div class="kicker" style="color:var(--ice-100);">Online Slot &amp; Prep Request</div>
+          <h2 style="font-size:1.85rem;line-height:1.18;">Confirm Your Test Slot &amp; Fasting Prep</h2>
+          <p style="font-size:0.9rem;color:var(--ice-100);margin-top:10px;opacity:0.9;">
+            Pick your scan, OPD visit, or lab test, preferred date and time window. Download a calendar reminder (.ics) or send straight to WhatsApp.
+          </p>
+
+          <div style="margin-top:16px;display:grid;gap:8px;font-size:0.86rem;">
+            <div>📍 Doddaballapura Taluk, Karnataka, India</div>
+            <div>📞 <a href="tel:+918027620000" style="text-decoration:underline;">+91 80 2762 0000</a> (Demo placeholder — update before launch)</div>
+          </div>
+
+          <iframe
+            class="map-frame"
+            title="Doddaballapura Taluk Karnataka Location Map"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            src="https://www.google.com/maps?q=Doddaballapura+Taluk+Karnataka&output=embed">
+          </iframe>
+        </div>
+
+        <div class="form-glass">
+          <h3 style="font-size:1.15rem;color:var(--navy-950);">Request Appointment / Prep Check</h3>
+          <form id="bookingForm" class="form-grid" novalidate>
+            <input class="hp" type="text" id="hpField" tabindex="-1" autocomplete="off" />
+
+            <div class="f-group full">
+              <label for="bookService">Scan / Lab Test / Package</label>
+              <select id="bookService" required></select>
+            </div>
+
+            <div class="f-group">
+              <label for="bookName">Patient Name</label>
+              <input id="bookName" type="text" placeholder="Full name" required />
+            </div>
+
+            <div class="f-group">
+              <label for="bookPhone">Mobile / WhatsApp</label>
+              <input id="bookPhone" type="tel" placeholder="+91 9XXXXXXXXX" required />
+            </div>
+
+            <div class="f-group">
+              <label for="bookDate">Preferred Date</label>
+              <input id="bookDate" type="date" required />
+            </div>
+
+            <div class="f-group">
+              <label for="bookNote">Doctor / Fasting Note</label>
+              <input id="bookNote" type="text" placeholder="e.g. 12-hr fasting / home visit?" />
+            </div>
+
+            <div class="f-group full">
+              <label>Preferred Time Slot</label>
+              <div class="slot-pills" id="slotPills">
+                <button type="button" class="slot-pill selected" data-slot="08:00 AM">08:00 AM</button>
+                <button type="button" class="slot-pill" data-slot="09:30 AM">09:30 AM</button>
+                <button type="button" class="slot-pill" data-slot="11:00 AM">11:00 AM</button>
+                <button type="button" class="slot-pill" data-slot="02:30 PM">02:30 PM</button>
+                <button type="button" class="slot-pill" data-slot="05:00 PM">05:00 PM</button>
+              </div>
+            </div>
+
+            <div class="full" style="display:flex;gap:8px;align-items:flex-start;font-size:0.78rem;color:var(--muted);">
+              <input id="bookConsent" type="checkbox" required style="margin-top:3px;" />
+              <label for="bookConsent">
+                I consent to ArogyaCare Hospital contacting me via call or WhatsApp for this enquiry (India DPDP-aware consent).
+              </label>
+            </div>
+
+            <div class="full" style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;">
+              <button type="submit" class="btn btn-clay-primary">Confirm Request</button>
+              <button type="button" id="formWaBtn" class="btn btn-clay-wa">Send via WhatsApp</button>
+              <button type="button" id="icsBtn" class="btn btn-clay-light" style="display:none;">📥 Add to Calendar (.ics)</button>
+            </div>
+          </form>
+          <div id="formToast" class="toast" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>ArogyaCare Hospital &amp; Diagnostics</h4>
+          <p>Modern hospital and diagnostic center in Doddaballapura (Est. 2012) combining clinical care, imaging, and pathology under one roof.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#numbers">Impact Numbers</a></li>
+            <li><a href="#campus">Hospital Campus</a></li>
+            <li><a href="#services">Services &amp; Tests</a></li>
+            <li><a href="#facilities">Facilities</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li>CT Scans &amp; Digital X-Ray</li>
+            <li>Ultrasound &amp; Color Doppler</li>
+            <li>ECG &amp; Computerized Lab</li>
+            <li>Preventive Health Packages</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact &amp; Policies</h4>
+          <ul>
+            <li>Doddaballapura Taluk, Karnataka</li>
+            <li><a href="tel:+918027620000">+91 80 2762 0000 (Demo)</a></li>
+            <li><a href="#" onclick="openModal('privacy');return false;">Privacy Policy (DPDP)</a></li>
+            <li><a href="#" onclick="openModal('terms');return false;">Terms &amp; Medical Disclaimer</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 ArogyaCare Hospital Demo • Reusable Multi-Tenant Healthcare Template</span>
+        <span>For informational purposes only. Consult a qualified doctor for medical advice or diagnosis.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Glass Dock -->
+  <div class="fab-dock" aria-label="Quick contact dock">
+    <a href="tel:+918027620000" class="btn btn-clay-primary" style="padding:10px 16px;">📞 Call</a>
+    <a id="fabWa" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-clay-wa" style="padding:10px 16px;">💬 WhatsApp</a>
+  </div>
+
+  <!-- Privacy / Terms Modal -->
+  <div class="modal-backdrop" id="policyModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <h3 id="modalTitle" style="color:var(--navy-950);margin-bottom:10px;"></h3>
+      <p id="modalBody" style="font-size:0.88rem;color:var(--muted);line-height:1.6;"></p>
+      <div style="margin-top:18px;text-align:right;">
+        <button type="button" class="btn btn-clay-primary" onclick="closeModal()">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const CLIENT = {
+      name: "ArogyaCare Hospital & Diagnostics",
+      whatsapp: "918027620000", // Replace with client's verified number
+    };
+
+    /* Opening Intro Curtain Control */
+    const introOverlay = document.getElementById("introOverlay");
+    function finishIntro() {
+      if (!introOverlay || introOverlay.classList.contains("done")) return;
+      introOverlay.classList.add("done");
+      document.body.classList.remove("intro-active");
+      document.body.classList.add("hero-ready");
+    }
+    document.getElementById("skipIntro").addEventListener("click", finishIntro);
+    setTimeout(finishIntro, 2100);
+
+    const SERVICES = [
+      {
+        id: "ct-scan",
+        category: "Imaging & Cardiac",
+        name: "CT Scans",
+        prep: "Confirm contrast requirements and bring prior reports or doctor prescription.",
+        turnaround: "Same day",
+        fasting: false,
+        img: "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "usg-doppler",
+        category: "Imaging & Cardiac",
+        name: "Ultrasound & Color Doppler",
+        prep: "Abdominal scans may require fasting; pelvic scans may require a full bladder.",
+        turnaround: "Same day",
+        fasting: true,
+        img: "https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "digital-xray",
+        category: "Imaging & Cardiac",
+        name: "Digital X-Ray",
+        prep: "Remove metallic items before imaging; inform staff if pregnant.",
+        turnaround: "Within hours",
+        fasting: false,
+        img: "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "ecg",
+        category: "Imaging & Cardiac",
+        name: "ECG (Electrocardiogram)",
+        prep: "No fasting required; rest calmly for ~5 minutes before recording.",
+        turnaround: "Immediate",
+        fasting: false,
+        img: "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "lab-pathology",
+        category: "Lab & Pathology",
+        name: "Computerized Lab, Blood & Fluid Testing",
+        prep: "Verify glucose or lipid fasting hours with your doctor or front desk.",
+        turnaround: "Same / next day",
+        fasting: true,
+        img: "https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=800&q=80",
+      },
+      {
+        id: "health-packages",
+        category: "Packages",
+        name: "Bundled Preventive Checkup Packages",
+        prep: "Morning sample preferred; confirm home collection availability with reception.",
+        turnaround: "24–48 hrs",
+        fasting: true,
+        img: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=800&q=80",
+      },
+    ];
+
+    const I18N = {
+      en: {
+        toggle: "ಕನ್ನಡ",
+        promoText: "24/7 Hospital Care, Bundled Preventive Health Checkups & Same-Day Imaging Reports • Confirm live rates at reception",
+        brand: "ArogyaCare Hospital",
+        subBrand: "Hospital & Diagnostics • Doddaballapura",
+        navServices: "Services",
+        navFacilities: "Facilities",
+        navReviews: "Reviews",
+        navBook: "Book Slot",
+        ctaTop: "Book Appointment",
+        heroPill: "Open 24/7 • Hospital & Diagnostics in Doddaballapura Taluk, Karnataka",
+        heroSub: "Serving Doddaballapura since 2012 — combining specialist hospital care, CT scans, ultrasound & color Doppler, digital X-ray, ECG, computerized lab work, and preventive checkup packages under one roof at budget-friendly rates.",
+        heroBtn1: "Explore Services →",
+        servicesTitle: "Imaging, Cardiac & Pathology Under One Roof",
+      },
+      kn: {
+        toggle: "English",
+        promoText: "24/7 ಆಸ್ಪತ್ರೆ ಸೇವೆ, ಆರೋಗ್ಯ ಪ್ಯಾಕೇಜ್‌ಗಳು ಮತ್ತು ಸಮಯಕ್ಕೆ ಸರಿಯಾದ ಇಮೇಜಿಂಗ್ ವರದಿಗಳು • ಪ್ರಸ್ತುತ ದರಗಳಿಗೆ ರಿಸೆಪ್ಶನ್ ಸಂಪರ್ಕಿಸಿ",
+        brand: "ಆರೋಗ್ಯಕೇರ್ ಆಸ್ಪತ್ರೆ",
+        subBrand: "ಆಸ್ಪತ್ರೆ ಮತ್ತು ಡಯಾಗ್ನೋಸ್ಟಿಕ್ಸ್ • ದೊಡ್ಡಬಳ್ಳಾಪುರ",
+        navServices: "ಸೇವೆಗಳು",
+        navFacilities: "ಸೌಲಭ್ಯಗಳು",
+        navReviews: "ವಿಮರ್ಶೆಗಳು",
+        navBook: "ಸ್ಲಾಟ್ ಬುಕ್",
+        ctaTop: "ಅಪಾಯಿಂಟ್‌ಮೆಂಟ್",
+        heroPill: "24/7 ತೆರೆದಿದೆ • ದೊಡ್ಡಬಳ್ಳಾಪುರ ತಾಲೂಕು, ಕರ್ನಾಟಕ",
+        heroSub: "2012 ರಿಂದ ದೊಡ್ಡಬಳ್ಳಾಪುರದಲ್ಲಿ ಆಸ್ಪತ್ರೆ ಚಿಕಿತ್ಸೆ, ಸಿಟಿ ಸ್ಕ್ಯಾನ್, ಅಲ್ಟ್ರಾಸೌಂಡ್ ಮತ್ತು ಕಲರ್ ಡಾಪ್ಲರ್, ಡಿಜಿಟಲ್ ಎಕ್ಸ್-ರೇ, ಇಸಿಜಿ, ಕಂಪ್ಯೂಟರೈಸ್ಡ್ ಲ್ಯಾಬ್ ಮತ್ತು ಆರೋಗ್ಯ ಪ್ಯಾಕೇಜ್‌ಗಳು ಒಂದೇ ಸೂರಿನಡಿ ಕೈಗೆಟುಕುವ ದರದಲ್ಲಿ.",
+        heroBtn1: "ಸೇವೆಗಳನ್ನು ನೋಡಿ →",
+        servicesTitle: "ಒಂದೇ ಸೂರಿನಡಿ ಇಮೇಜಿಂಗ್, ಹೃದಯ ಮತ್ತು ಪ್ಯಾಥಾಲಜಿ",
+      },
+    };
+
+    let lang = "en";
+    let activeCat = "All";
+    let selectedSlot = "08:00 AM";
+    let lastBooking = null;
+
+    function waUrl(msg) {
+      return `https://wa.me/${CLIENT.whatsapp}?text=${encodeURIComponent(msg)}`;
+    }
+
+    const baseMsg = `Hello ${CLIENT.name}, I would like to confirm slot availability, current pricing, and prep instructions.`;
+    document.getElementById("heroWa").href = waUrl(baseMsg);
+    document.getElementById("helpWa").href = waUrl(baseMsg);
+    document.getElementById("fabWa").href = waUrl(baseMsg);
+
+    window.addEventListener("scroll", () => {
+      document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 24);
+    });
+
+    const bookSelect = document.getElementById("bookService");
+    bookSelect.innerHTML = SERVICES.map((s) => `<option value="${s.name}">${s.name}</option>`).join("");
+
+    const tomorrow = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+    document.getElementById("bookDate").value = tomorrow;
+
+    function selectCat(cat) {
+      activeCat = cat;
+      document.querySelectorAll(".pill-tab").forEach((b) => {
+        b.classList.toggle("active", b.getAttribute("data-cat") === cat);
+      });
+      renderServices();
+    }
+
+    function renderServices() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const grid = document.getElementById("servicesGrid");
+      const list = SERVICES.filter((s) => {
+        const cOk = activeCat === "All" || s.category === activeCat;
+        const qOk = !q || s.name.toLowerCase().includes(q) || s.prep.toLowerCase().includes(q);
+        return cOk && qOk;
+      });
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="svc-clay-card" style="grid-column:1/-1;padding:28px;text-align:center;">No matching services found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((s) => `
+        <article class="svc-clay-card">
+          <div class="svc-img-wrap">
+            <img src="${s.img}" alt="${s.name}" loading="lazy" />
+            <div class="svc-img-badges">
+              <span class="tag">${s.category}</span>
+              ${s.fasting ? `<span class="tag tag-fast">Check Fasting</span>` : ""}
+            </div>
+          </div>
+          <div class="svc-body">
+            <div>
+              <h3>${s.name}</h3>
+              <p>${s.prep}</p>
+              <div class="svc-meta">Typical turnaround: ${s.turnaround}</div>
+            </div>
+            <div class="svc-foot">
+              <span>Rate: Front-desk quote</span>
+              <a href="#book" class="btn btn-clay-primary" style="padding:7px 14px;font-size:0.78rem;" data-pick="${s.name}">Book This →</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-pick]").forEach((el) => {
+        el.addEventListener("click", () => {
+          bookSelect.value = el.getAttribute("data-pick");
+        });
+      });
+    }
+
+    document.querySelectorAll(".pill-tab").forEach((btn) => {
+      btn.addEventListener("click", () => selectCat(btn.getAttribute("data-cat")));
+    });
+    document.getElementById("searchInput").addEventListener("input", renderServices);
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "en" ? "kn" : "en";
+      const d = I18N[lang];
+      document.getElementById("langToggle").textContent = d.toggle;
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const k = el.getAttribute("data-i18n");
+        if (d[k]) el.textContent = d[k];
+      });
+      document.documentElement.lang = lang;
+    });
+
+    document.querySelectorAll(".slot-pill").forEach((pill) => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".slot-pill").forEach((p) => p.classList.remove("selected"));
+        pill.classList.add("selected");
+        selectedSlot = pill.getAttribute("data-slot");
+      });
+    });
+
+    document.querySelectorAll(".faq-q").forEach((btn) => {
+      btn.addEventListener("click", () => btn.parentElement.classList.toggle("open"));
+    });
+
+    document.getElementById("bookingForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (document.getElementById("hpField").value) return;
+
+      const name = document.getElementById("bookName").value.trim();
+      const phone = document.getElementById("bookPhone").value.trim();
+      const date = document.getElementById("bookDate").value;
+      const service = bookSelect.value;
+      const consent = document.getElementById("bookConsent").checked;
+      const toast = document.getElementById("formToast");
+
+      if (!name || !phone || !date || !consent) {
+        toast.style.display = "block";
+        toast.style.background = "#fef2f2";
+        toast.style.color = "#991b1b";
+        toast.textContent = "Please fill your name, phone number, preferred date, and accept consent.";
+        return;
+      }
+
+      const ref = `AC-${Date.now().toString().slice(-6)}`;
+      lastBooking = { ref, name, phone, date, slot: selectedSlot, service };
+      toast.style.display = "block";
+      toast.style.background = "#ecfdf5";
+      toast.style.color = "#065f46";
+      toast.innerHTML = `Request recorded (Ref: <strong>${ref}</strong>) for <strong>${service}</strong> on <strong>${date} at ${selectedSlot}</strong>. You can now download the calendar reminder or confirm on WhatsApp.`;
+      document.getElementById("icsBtn").style.display = "inline-flex";
+    });
+
+    document.getElementById("icsBtn").addEventListener("click", () => {
+      if (!lastBooking) return;
+      const dt = lastBooking.date.replace(/-/g, "");
+      const ics = [
+        "BEGIN:VCALENDAR",
+        "VERSION:2.0",
+        "PRODID:-//ArogyaCare Hospital//Slot Reminder//EN",
+        "BEGIN:VEVENT",
+        `SUMMARY:${lastBooking.service} - ArogyaCare Hospital`,
+        `DTSTART;VALUE=DATE:${dt}`,
+        `DESCRIPTION:Ref ${lastBooking.ref} | Preferred Slot: ${lastBooking.slot} | Confirm fasting/prep with front desk.`,
+        "LOCATION:Doddaballapura Taluk, Karnataka",
+        "END:VEVENT",
+        "END:VCALENDAR",
+      ].join("\r\n");
+
+      const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `arogyacare-hospital-${lastBooking.ref}.ics`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("formWaBtn").addEventListener("click", () => {
+      const svc = bookSelect.value;
+      const name = document.getElementById("bookName").value.trim() || "Not provided";
+      const phone = document.getElementById("bookPhone").value.trim() || "Not provided";
+      const date = document.getElementById("bookDate").value || "Flexible";
+      const note = document.getElementById("bookNote").value.trim() || "None";
+      const msg = `Hello ${CLIENT.name}, I'd like to confirm a slot:\nTest: ${svc}\nDate: ${date} (${selectedSlot})\nName: ${name}\nPhone: ${phone}\nPrep/Note: ${note}`;
+      window.open(waUrl(msg), "_blank", "noopener,noreferrer");
+    });
+
+    let counted = false;
+    function runCountUp() {
+      if (counted) return;
+      counted = true;
+      document.querySelectorAll(".count-up").forEach((el) => {
+        const target = parseFloat(el.getAttribute("data-target"));
+        const decimals = parseInt(el.getAttribute("data-decimals") || "0", 10);
+        const suffix = el.getAttribute("data-suffix") || "";
+        const duration = 1200;
+        const start = performance.now();
+
+        function step(now) {
+          const progress = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
+          if (progress < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      });
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          if (entry.target.id === "numbers") runCountUp();
+        }
+      });
+    }, { threshold: 0.14 });
+
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    function openModal(type) {
+      const modal = document.getElementById("policyModal");
+      const title = document.getElementById("modalTitle");
+      const body = document.getElementById("modalBody");
+      if (type === "privacy") {
+        title.textContent = "Privacy Policy (India DPDP-Aware)";
+        body.textContent = "We collect only the minimum details you submit (name, phone number, selected test, and optional prep notes) solely to coordinate your hospital or diagnostic appointment. You may request data export or deletion at any time by contacting the front desk.";
+      } else {
+        title.textContent = "Terms & Medical Disclaimer";
+        body.textContent = "This website is a hospital & diagnostics demo for informational and appointment-enquiry purposes only. It does not provide medical advice or diagnosis. Always follow your prescribing doctor's instructions and confirm current rates directly with reception.";
+      }
+      modal.classList.add("open");
+    }
+    function closeModal() {
+      document.getElementById("policyModal").classList.remove("open");
+    }
+
+    renderServices();
+  </script>
+</body>
+</html>
