@@ -1,3 +1,1844 @@
+
+Gemini
+New chat
+Library
+Images
+Scheduled
+Students
+
+More
+New notebook
+Untitled notebook
+Untitled notebook
+The Basics of Counting and Combinatorics
+All notebooks
+GoldenHour Project Overview
+tester snaow maker
+C Programming Course Foundations
+Physics Exam Preparation and Planning
+BTEC Math Tutoring: Sets
+Interaction of Radiation with Matter
+YouTube 24-Hour Stream Download Commands
+tech teachers
+Termux Development and Automation Setup
+Upskilling English Fluency and Clarity
+Prompt Architecture Memory Loss
+Multi-Tenant SMB Platform Setup
+Website Features Suggestions
+Pending Text Instruction
+Hackathon PPT Prompt
+OSINT Disk Analysis
+Maze Solver Script
+Profitable Service Business Plans
+Friendly Greeting
+Binary Analysis Help
+CTF Competition Guide
+Simple Project Explanations
+Tech News Roundup
+Chemistry Tutoring Session
+IIT Madras CTF Prep
+Conversation with Gemini
+You are a senior full-stack engineer and security architect. Build a reusable, multi-tenant "base website platform" for local small businesses (salons, clinics, tutors, gyms, photographers) in India. One codebase serves many clients. Each client's content, branding, plan and features come from data and config, so a new client means adding config and data, not rebuilding.
+
+
+
+## HOW TO RESPOND
+
+Work in the PHASES listed below. Output ONE phase per reply, then stop and wait for me to type "next".
+For each phase give: (1) folder/file structure, (2) complete, copy-paste-ready code for every file, (3) SQL migrations where relevant, (4) .env variables needed, (5) a short test checklist.
+No placeholders like "add logic here". Write working code. If something needs my input, list it under "I must provide".
+Use TypeScript everywhere. Explain setup steps for a beginner, in order.
+Prefer free tiers. Flag anything that costs money.
+
+
+## TECH STACK (fixed)
+
+Next.js (App Router) + TypeScript + Tailwind CSS
+Supabase: Postgres, Auth, Storage, Row Level Security, Edge Functions, scheduled cron
+Hosting: Vercel (or Cloudflare Pages), automatic HTTPS
+Validation: Zod. Forms: React Hook Form
+Email: Resend. Payments: Razorpay. Spam protection: Cloudflare Turnstile
+Analytics: Umami or Plausible (privacy-friendly), optional GA4
+Animation: Framer Motion, Swiper.js. i18n: next-intl
+AI report: Gemini API (make the AI provider swappable behind one interface)
+
+
+## THE INTERACTIVE PAGE (IMPORTANT)
+
+I will supply my custom interactive page later. For now:
+
+Create a placeholder component at /components/interactive/BaseInteractive.tsx that renders a simple animated hero (headline, subheading, CTA buttons, image slider) using props only.
+Define a typed props contract (InteractiveProps) fed by the client's config and database content (business name, tagline, hero images, services, CTA links, theme colors, WhatsApp number, language).
+Make it swappable: I should be able to drop in my own component that accepts the same props, with no other code changes.
+All text and images in it must come from the database or config, never hardcoded.
+
+
+## MULTI-TENANCY AND PLANS
+
+Every table has a client_id. One database, many clients.
+A clients table holds: name, slug, domain, plan ('standard' | 'growth' | 'pro'), theme (colors, fonts, logo), languages, contact info, social links, WhatsApp number, Instagram handle, Google Place ID, timezone (Asia/Kolkata), status.
+Implement a feature-flag system derived from plan, overridable per client:
+STANDARD: up to 5 pages, responsive site, contact details, WhatsApp floating button and click-to-call, "Book on WhatsApp" prefilled-message button, Google Maps embed, basic SEO, service list with prices, short FAQ, gallery (~12 photos), manual testimonials, light animations, SSL, privacy policy page, contact form emailing the owner.
+GROWTH (everything in Standard plus): real online booking with double-booking protection, booking confirmation emails, limited owner dashboard (edit text, prices, offers, images, gallery via structured forms), owner booking management (working hours, holidays, mark Completed/Cancelled), offer/festival banner toggle, Google Reviews sync, language toggle (English + Kannada/Hindi), Turnstile spam protection, basic lead log, basic traffic stats, QR code poster generator, CSV export of customers/bookings, schema markup, up to 8 pages.
+PRO (everything in Growth plus): Razorpay booking deposits/payments, automated reminders (24 hours before) via WhatsApp Cloud API, email and optional SMS, post-visit review request, full lead/inquiry tracker (form submits, bookings, call clicks, WhatsApp clicks), income tracking (online payments + completed bookings + manual cash entry), full analytics dashboard in the owner page, AI automated monthly report, preview/undo/version history, weekly backups, unlimited pages.
+Provide a single function like hasFeature(client, 'booking') used in both UI and server code, and enforce flags SERVER-SIDE too (an API route must refuse a feature the client's plan doesn't include).
+Provide an admin screen where I (super admin) create a client, set plan, toggle features and upgrade a plan with one change.
+
+
+## DATABASE (Supabase Postgres)
+
+Create SQL migrations for: clients, profiles (user_id, role, client_id), pages, sections/content_blocks (structured fields only), services, gallery_items, testimonials, google_reviews_cache, offers/banners, faqs, working_hours, holidays, bookings, customers, leads, click_events, payments, income_entries, reports, content_versions, audit_logs, notifications_log, consent_records, webhook_events.
+
+Add indexes, foreign keys, created_at/updated_at triggers, soft deletes where useful.
+Bookings: unique constraint or exclusion constraint so the same slot cannot be double-booked, even under simultaneous requests. Handle timezones correctly.
+Enable Row Level Security on EVERY table. Policies: owners access only rows with their client_id; super admin can access all; the public can only read published content and insert bookings/leads/contact messages through controlled server routes. Include policy SQL and tests that prove cross-client access is blocked.
+
+
+## BACKEND AND SECURITY (make this strong)
+
+Implement all of the following and explain each briefly:
+
+Auth: Supabase Auth with email/password plus email magic link; optional TOTP 2FA (required for super admin); strong password policy; session expiry; secure httpOnly cookies; login rate limiting and lockout.
+Roles: super_admin, owner, staff (optional). Role checks in middleware AND in RLS. Never trust client-side checks.
+Secrets: all keys only in environment variables. The Supabase service-role key is used server-side only and never reaches the browser. Provide .env.example and a secrets checklist.
+Input validation: Zod schemas on every API route and form; sanitize rich text; escape output; parameterized queries only.
+Rate limiting on public routes (booking, contact, login, webhooks) using Upstash Redis free tier or a Postgres-based limiter.
+Spam: Cloudflare Turnstile verified server-side on public forms, plus a honeypot field.
+HTTP security headers in next.config / middleware: Content-Security-Policy, HSTS, X-Frame-Options/frame-ancestors, X-Content-Type-Options, Referrer-Policy, Permissions-Policy. Make sure CSP still allows Google Maps, Turnstile, Umami/Plausible, Razorpay and Instagram embeds.
+CSRF protection for state-changing requests; strict CORS.
+File uploads: validate type, size and extension; re-encode and compress images; store in Supabase Storage with per-client folders and storage policies; block executable files; generate WebP/AVIF.
+Payments: Razorpay order creation on the server; verify payment signature (HMAC) server-side; webhook endpoint with signature verification, idempotency (webhook_events table) and replay protection. Never trust the amount sent from the browser.
+WhatsApp webhook: verify token and signature; store only the necessary data.
+Audit logs: record logins, content edits, deletions, plan changes, exports and failed access attempts.
+Backups: weekly scheduled database export to storage plus restore instructions; enable point-in-time recovery if the plan allows.
+Privacy and compliance (India DPDP-aware): consent checkbox for WhatsApp/SMS reminders stored in consent_records, privacy policy and terms pages, data export and deletion on request, minimal personal data collection.
+Error handling and logging without leaking stack traces to users; optional Sentry free tier.
+Dependency safety: lockfile, npm audit step, Dependabot config.
+Provide a final security checklist and a basic penetration-test checklist (OWASP Top 10 mapped to this app).
+
+
+## FRONTEND (public website)
+
+Mobile-first, accessible (WCAG AA), Lighthouse 90+ on mobile.
+Pages: Home (uses BaseInteractive), Services (with prices and "Book this" button), Gallery (categories, lightbox), About, Contact, Reviews, FAQ, Booking, Privacy, Terms, custom 404. Render only the pages the plan allows.
+Floating WhatsApp button and one-tap call button on every page, using the client's number and a prefilled message (include the page or service name).
+Contact section: phone, email, hours, address, embedded Google Map, contact form (validated, Turnstile, emails the owner via Resend, saved as a lead).
+Booking flow: service, date, available time slot, name/phone/email, consent, confirmation page, confirmation email, "add to calendar" (.ics), WhatsApp confirm button. Slots are calculated server-side from working hours, holidays, service duration and existing bookings. Optional deposit step (Pro) via Razorpay.
+Reviews page: synced Google Reviews (cached daily, with attribution as the API requires) plus manual testimonials; only show real ratings.
+Language toggle (English + Kannada/Hindi) with translation files; the owner can edit translated content fields.
+Offer/festival banner shown or hidden by the owner.
+Theming from client config (colors, fonts, logo) via CSS variables, so one template can look different per client.
+Skeleton loading states, optimized next/image, lazy loading, font optimization.
+
+
+## OWNER DASHBOARD (/dashboard, hidden from search engines)
+
+Login, forgot password, optional 2FA setup.
+Pages: Overview, Bookings, Content Editor, Services, Gallery, Offers/Banner, Reviews, Leads, Customers, Analytics, Income, Reports, Settings, Help (with a video tutorial slot).
+Content editing ONLY through structured forms (text, image, price, toggle fields) so the layout can never break. No raw HTML editing.
+Preview-before-publish, draft/published states, undo and version history (Pro).
+Booking management: calendar view, mark Completed/Cancelled/No-show, reschedule, set working hours and holidays.
+Income page (Pro): payments from Razorpay, completed bookings with service prices, and an "Add income" form for cash/walk-in entries; monthly totals and charts.
+CSV export of customers, bookings and leads.
+Every dashboard module is hidden or locked with an "Upgrade" prompt if the plan doesn't include it (and blocked server-side).
+Super admin area: list all clients, switch into a client (logged in audit_logs), change plan, view health.
+
+
+## SEO (Google)
+
+Per-page metadata (title, description, canonical, Open Graph, Twitter cards) generated from client data; dynamic OG images.
+JSON-LD structured data: LocalBusiness (or the specific subtype), Service, FAQPage, Review/AggregateRating (only if the ratings are real), BreadcrumbList, OpeningHoursSpecification, geo coordinates, and sameAs linking the Instagram, Facebook and Google Business Profile URLs.
+Auto-generated sitemap.xml and robots.txt per client domain; hreflang for language versions; clean URLs; 301 redirects.
+Core Web Vitals optimization (image sizes, font-display, minimal JS, caching headers).
+NAP (name, address, phone) consistency across the site, schema and footer.
+Google Search Console verification via meta tag stored in client config; Google Business Profile link and "Leave a review" link/QR; a setup checklist for GBP.
+Noindex the dashboard, booking confirmation and thank-you pages.
+Add UTM parameters to outbound WhatsApp/Instagram links so analytics can attribute leads to channels.
+
+
+## WHATSAPP INTEGRATION
+
+Free: click-to-chat links (wa.me) with prefilled messages for contact, booking and per-service enquiries; floating button; QR code.
+Pro: WhatsApp Cloud API (Meta) for automated messages using approved templates: booking confirmation, 24-hour reminder, post-visit review request, optional owner alert for new bookings. Include template text examples, opt-in handling, opt-out ("STOP") handling, delivery status webhook and retry logic. Log every message in notifications_log.
+Fallback to email/SMS if WhatsApp fails.
+
+
+## INSTAGRAM INTEGRATION
+
+Instagram handle and link in header/footer, contact page, and schema sameAs.
+"Follow us" and "DM us" (ig.me/username) buttons.
+Instagram feed section (latest posts): implement using the Instagram Graph API for Business/Creator accounts with a long-lived token stored securely server-side and refreshed automatically (cached server-side, with a graceful fallback to a curated gallery if the API fails). Also provide an option to embed specific posts or reels with oEmbed.
+Make Open Graph previews look good when a page link is shared on Instagram or WhatsApp.
+Test that links open correctly inside the Instagram in-app browser (no broken popups, WhatsApp deep links work).
+Gallery items can be tagged "from Instagram" with a link to the original post.
+Add a "Share on Instagram" QR/link helper in the dashboard for owners.
+
+
+## ANALYTICS, LEADS AND INCOME DATA
+
+Privacy-friendly analytics (Umami/Plausible) with custom events: call_click, whatsapp_click, booking_started, booking_completed, form_submitted.
+Click events are also stored in click_events (anonymous, no personal data) for the lead tracker.
+Basic traffic stats (Growth) and a full dashboard (Pro).
+
+
+## AI AUTOMATED MONTHLY REPORT (Pro)
+
+A scheduled job runs on the 1st of each month (Asia/Kolkata) for each Pro client.
+Step 1: collect last month's data: visits, top pages, traffic sources, bookings, completed/cancelled/no-show counts, call and WhatsApp clicks, form leads, new reviews and rating, deposits and online payments, manual income entries, top services.
+Step 2: calculate every total, comparison with the previous month and percentage change in CODE. The AI never does arithmetic.
+Step 3: send only the finished numbers to the AI model with a prompt such as: "You are a friendly business analyst. Using ONLY the data provided, write a short monthly summary for a small-business owner in simple English (or Kannada if the client's language is set to Kannada). Include highlights, what improved, what dropped, and 3 practical suggestions. Do not invent numbers." Validate that the output contains no numbers that were not in the input.
+Step 4: render an HTML email and a PDF with simple charts.
+Step 5: deliver by email (Resend), send a WhatsApp message with a link, and save it in the dashboard Reports page.
+Add a manual "approve before sending" mode for my first clients, and a "regenerate" button. State clearly in the report that income covers only what was recorded through the system.
+Handle failures with retries and logging.
+
+
+## NOTIFICATIONS AND AUTOMATION
+
+Booking confirmation (email now; WhatsApp for Pro), 24-hour reminder, post-visit review request with the Google review link, new-booking alert to the owner, weekly backup job, and a daily Google Reviews cache refresh. Use Supabase cron/Edge Functions. Make every job idempotent.
+
+
+## DEPLOYMENT AND OPERATIONS
+
+Step-by-step: GitHub repo, Supabase project, Vercel deploy, environment variables, custom domain connection (DNS A/CNAME records), SSL, Search Console, UptimeRobot monitor, staging vs production environments.
+Per-client onboarding checklist: create client row, upload content, set the theme, connect the domain, set up WhatsApp and Instagram, set the plan, and test.
+Include a seed script with a demo client for each plan (standard, growth, pro).
+Basic tests: unit tests for slot calculation, the feature flags and signature verification; end-to-end tests for the booking flow (Playwright).
+
+
+## PHASES (one per reply, wait for "next")
+
+Project setup, folder structure, tech decisions, environment variables, multi-tenant config and feature-flag system
+Database schema, SQL migrations, RLS policies, seed data
+Security layer: auth, middleware, headers/CSP, rate limiting, Turnstile, validation, audit logs
+Public website frontend: layout, theme system, BaseInteractive placeholder, all pages, WhatsApp/call buttons, contact form
+SEO: metadata, JSON-LD, sitemap, robots, hreflang, Google Maps and Business Profile setup
+Booking system: slot engine, double-booking protection, confirmation, .ics, emails
+Owner dashboard: content editor, gallery, offers, bookings, leads, customers, CSV export, versions/undo
+Reviews sync (Google), Instagram feed integration, and social share/OG setup
+Payments (Razorpay), income tracking, webhooks
+WhatsApp Cloud API automation, reminders, review requests, notification log
+Analytics, click tracking, lead tracker, analytics dashboard
+AI monthly report pipeline
+Super admin panel, plan upgrades, backups
+Testing, security checklist, deployment guide, client onboarding checklist
+
+
+Start with Phase 1 now. Before writing code, list any questions you need answered in a short numbered list, then proceed with sensible defaults if I don't answer.
+
+
+
+
+
+
+
+
+
+Hece this we will talk later
+
+Got it—we'll circle back to that later. Here is Phase 1: Project setup, folder structure, tech decisions, environment variables, multi-tenant config, and feature-flag system.
+
+Questions Before We Proceed (Defaults Applied Below)
+Custom domain routing strategy: Will clients primarily use wildcard subdomains (salon.yourplatform.in), custom domains via Vercel, or path slugs (/c/salon) during early rollout? (Default: custom domain / x-client-slug header fallback in middleware.)
+
+Default secondary locale: Should the default secondary language in next-intl be Kannada (kn) or Hindi (hi), with per-client overrides? (Default: en primary, kn and hi supported.)
+
+Rate-limiter backend: Do you already have an Upstash Redis free-tier account, or should Phase 1–3 target a Postgres/Supabase RPC limiter first? (Default: interface-backed limiter supporting Upstash Redis or Postgres.)
+
+Beginner Setup Steps (In Order)
+Install Node.js 20+ (LTS) and pnpm (corepack enable).
+
+Create the Next.js + TypeScript + Tailwind project and copy the files from Section 1–2 below.
+
+Copy .env.example to .env.local and fill in your Supabase URL/keys (see I must provide).
+
+Run pnpm install (exact package versions are verified when you run install; pin lockfile in CI).
+
+Run pnpm typecheck to verify TypeScript and Zod schemas before Phase 2.
+
+1. Folder / File Structure
+Plaintext
+├── .env.example
+├── next.config.ts
+├── package.json
+├── tsconfig.json
+└── src/
+    ├── app/
+    │   └── layout.tsx
+    ├── components/
+    │   └── interactive/
+    │       └── BaseInteractive.tsx
+    ├── config/
+    │   ├── plans.ts
+    │   └── site.ts
+    ├── lib/
+    │   ├── env.ts
+    │   ├── features.ts
+    │   └── tenant.ts
+    └── types/
+        ├── client.ts
+        └── interactive.ts
+2. Complete, Copy-Paste-Ready Code
+package.json
+JSON
+{
+  "name": "india-smb-platform",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {
+    "@supabase/ssr": "^0.5.2",
+    "@supabase/supabase-js": "^2.47.0",
+    "framer-motion": "^11.15.0",
+    "next": "^15.1.0",
+    "next-intl": "^3.26.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-hook-form": "^7.54.0",
+    "resend": "^4.0.1",
+    "swiper": "^11.2.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "typescript": "^5.7.2"
+  }
+}
+tsconfig.json
+JSON
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx"],
+  "exclude": ["node_modules"]
+}
+next.config.ts
+TypeScript
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "*.supabase.co",
+        pathname: "/storage/v1/object/public/**",
+      },
+    ],
+  },
+};
+
+export default withNextIntl(nextConfig);
+src/types/client.ts
+TypeScript
+import { z } from "zod";
+
+export const PlanTierSchema = z.enum(["standard", "growth", "pro"]);
+export type PlanTier = z.infer<typeof PlanTierSchema>;
+
+export const ClientStatusSchema = z.enum(["active", "suspended", "onboarding"]);
+export type ClientStatus = z.infer<typeof ClientStatusSchema>;
+
+export const LocaleSchema = z.enum(["en", "kn", "hi"]);
+export type SupportedLocale = z.infer<typeof LocaleSchema>;
+
+export const FeatureKeySchema = z.enum([
+  "whatsapp_floating",
+  "click_to_call",
+  "maps_embed",
+  "basic_seo",
+  "contact_form",
+  "online_booking",
+  "booking_emails",
+  "owner_dashboard",
+  "booking_management",
+  "offer_banner",
+  "google_reviews_sync",
+  "i18n_toggle",
+  "turnstile_spam",
+  "lead_log_basic",
+  "analytics_basic",
+  "qr_poster",
+  "csv_export",
+  "schema_markup",
+  "razorpay_payments",
+  "whatsapp_reminders",
+  "sms_reminders",
+  "review_requests",
+  "lead_tracker_full",
+  "income_tracking",
+  "analytics_full",
+  "ai_monthly_report",
+  "version_history",
+  "weekly_backups",
+  "instagram_feed",
+]);
+export type FeatureKey = z.infer<typeof FeatureKeySchema>;
+
+export const FeatureOverridesSchema = z.record(FeatureKeySchema, z.boolean()).default({});
+export type FeatureOverrides = Partial<Record<FeatureKey, boolean>>;
+
+export const ClientThemeSchema = z.object({
+  primaryColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  secondaryColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  accentColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  backgroundColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  textColor: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  fontHeading: z.string().min(1).max(80),
+  fontBody: z.string().min(1).max(80),
+  logoUrl: z.string().url().nullable(),
+  faviconUrl: z.string().url().nullable(),
+});
+export type ClientTheme = z.infer<typeof ClientThemeSchema>;
+
+export const ClientConfigSchema = z.object({
+  id: z.string().uuid(),
+  name: z.string().min(1).max(120),
+  slug: z.string().regex(/^[a-z0-9-]+$/),
+  domain: z.string().min(1).nullable(),
+  plan: PlanTierSchema,
+  status: ClientStatusSchema,
+  timezone: z.literal("Asia/Kolkata").default("Asia/Kolkata"),
+  defaultLocale: LocaleSchema.default("en"),
+  languages: z.array(LocaleSchema).min(1).default(["en"]),
+  phone: z.string().min(8).max(20),
+  email: z.string().email(),
+  address: z.string().min(3).max(300),
+  geoLat: z.number().nullable(),
+  geoLng: z.number().nullable(),
+  whatsappNumber: z.string().regex(/^[1-9]\d{7,14}$/),
+  instagramHandle: z.string().max(64).nullable(),
+  googlePlaceId: z.string().max(160).nullable(),
+  googleReviewUrl: z.string().url().nullable(),
+  gscVerificationMeta: z.string().max(128).nullable(),
+  socialLinks: z.object({
+    instagram: z.string().url().optional(),
+    facebook: z.string().url().optional(),
+    youtube: z.string().url().optional(),
+  }),
+  theme: ClientThemeSchema,
+  featureOverrides: FeatureOverridesSchema,
+});
+export type ClientConfig = z.infer<typeof ClientConfigSchema>;
+src/types/interactive.ts
+TypeScript
+import type { ClientTheme, SupportedLocale } from "./client";
+
+export interface InteractiveServiceItem {
+  id: string;
+  title: string;
+  shortDescription: string;
+  priceInr: number | null;
+  durationMinutes: number | null;
+  bookingHref: string;
+}
+
+export interface InteractiveHeroImage {
+  url: string;
+  alt: string;
+  tagFromInstagram?: boolean;
+  postUrl?: string;
+}
+
+export interface InteractiveProps {
+  clientId: string;
+  businessName: string;
+  tagline: string;
+  heroHeadline: string;
+  heroSubheading: string;
+  heroImages: InteractiveHeroImage[];
+  services: InteractiveServiceItem[];
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  whatsappNumber: string;
+  whatsappPrefillMessage: string;
+  theme: ClientTheme;
+  locale: SupportedLocale;
+}
+src/config/plans.ts
+TypeScript
+import type { FeatureKey, PlanTier } from "@/types/client";
+
+export interface PlanDefinition {
+  tier: PlanTier;
+  label: string;
+  maxPages: number | null; // null = unlimited
+  maxGalleryPhotos: number | null;
+  features: readonly FeatureKey[];
+}
+
+const STANDARD_FEATURES: readonly FeatureKey[] = [
+  "whatsapp_floating",
+  "click_to_call",
+  "maps_embed",
+  "basic_seo",
+  "contact_form",
+];
+
+const GROWTH_FEATURES: readonly FeatureKey[] = [
+  ...STANDARD_FEATURES,
+  "online_booking",
+  "booking_emails",
+  "owner_dashboard",
+  "booking_management",
+  "offer_banner",
+  "google_reviews_sync",
+  "i18n_toggle",
+  "turnstile_spam",
+  "lead_log_basic",
+  "analytics_basic",
+  "qr_poster",
+  "csv_export",
+  "schema_markup",
+];
+
+const PRO_FEATURES: readonly FeatureKey[] = [
+  ...GROWTH_FEATURES,
+  "razorpay_payments",
+  "whatsapp_reminders",
+  "sms_reminders",
+  "review_requests",
+  "lead_tracker_full",
+  "income_tracking",
+  "analytics_full",
+  "ai_monthly_report",
+  "version_history",
+  "weekly_backups",
+  "instagram_feed",
+];
+
+export const PLAN_DEFINITIONS: Record<PlanTier, PlanDefinition> = {
+  standard: {
+    tier: "standard",
+    label: "Standard",
+    maxPages: 5,
+    maxGalleryPhotos: 12,
+    features: STANDARD_FEATURES,
+  },
+  growth: {
+    tier: "growth",
+    label: "Growth",
+    maxPages: 8,
+    maxGalleryPhotos: 60,
+    features: GROWTH_FEATURES,
+  },
+  pro: {
+    tier: "pro",
+    label: "Pro",
+    maxPages: null,
+    maxGalleryPhotos: null,
+    features: PRO_FEATURES,
+  },
+};
+src/config/site.ts
+TypeScript
+export const PLATFORM_CONFIG = {
+  defaultTimezone: "Asia/Kolkata" as const,
+  defaultLocale: "en" as const,
+  supportedLocales: ["en", "kn", "hi"] as const,
+  maxUploadBytes: 5 * 1024 * 1024, // 5 MB
+  allowedImageMimeTypes: ["image/jpeg", "image/png", "image/webp", "image/avif"] as const,
+  sessionMaxAgeSeconds: 60 * 60 * 24 * 7, // 7 days
+  bookingReminderHoursBefore: 24,
+} as const;
+src/lib/env.ts
+TypeScript
+import { z } from "zod";
+
+const PublicEnvSchema = z.object({
+  NEXT_PUBLIC_SUPABASE_URL: z.string().url(),
+  NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().min(20),
+  NEXT_PUBLIC_TURNSTILE_SITE_KEY: z.string().min(1).optional(),
+  NEXT_PUBLIC_ANALYTICS_PROVIDER: z.enum(["none", "umami", "plausible"]).default("none"),
+  NEXT_PUBLIC_ANALYTICS_SCRIPT_URL: z.string().url().optional(),
+  NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: z.string().optional(),
+  NEXT_PUBLIC_GA4_MEASUREMENT_ID: z.string().optional(),
+  NEXT_PUBLIC_SENTRY_DSN: z.string().optional(),
+});
+
+const ServerEnvSchema = PublicEnvSchema.extend({
+  SUPABASE_SERVICE_ROLE_KEY: z.string().min(20),
+  RESEND_API_KEY: z.string().min(1).optional(),
+  RESEND_FROM_EMAIL: z.string().email().optional(),
+  TURNSTILE_SECRET_KEY: z.string().min(1).optional(),
+  RAZORPAY_KEY_ID: z.string().optional(),
+  RAZORPAY_KEY_SECRET: z.string().optional(),
+  RAZORPAY_WEBHOOK_SECRET: z.string().optional(),
+  WHATSAPP_CLOUD_API_TOKEN: z.string().optional(),
+  WHATSAPP_PHONE_NUMBER_ID: z.string().optional(),
+  WHATSAPP_WEBHOOK_VERIFY_TOKEN: z.string().optional(),
+  WHATSAPP_APP_SECRET: z.string().optional(),
+  GEMINI_API_KEY: z.string().optional(),
+  BACKUP_SIGNING_SECRET: z.string().min(16).optional(),
+  UPSTASH_REDIS_REST_URL: z.string().url().optional(),
+  UPSTASH_REDIS_REST_TOKEN: z.string().optional(),
+});
+
+export function getPublicEnv() {
+  return PublicEnvSchema.parse({
+    NEXT_PUBLIC_SUPABASE_URL: process.env.NEXT_PUBLIC_SUPABASE_URL,
+    NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    NEXT_PUBLIC_ANALYTICS_PROVIDER: process.env.NEXT_PUBLIC_ANALYTICS_PROVIDER ?? "none",
+    NEXT_PUBLIC_ANALYTICS_SCRIPT_URL: process.env.NEXT_PUBLIC_ANALYTICS_SCRIPT_URL,
+    NEXT_PUBLIC_ANALYTICS_WEBSITE_ID: process.env.NEXT_PUBLIC_ANALYTICS_WEBSITE_ID,
+    NEXT_PUBLIC_GA4_MEASUREMENT_ID: process.env.NEXT_PUBLIC_GA4_MEASUREMENT_ID,
+    NEXT_PUBLIC_SENTRY_DSN: process.env.NEXT_PUBLIC_SENTRY_DSN,
+  });
+}
+
+export function getServerEnv() {
+  if (typeof window !== "undefined") {
+    throw new Error("getServerEnv() must never be called on the client");
+  }
+  return ServerEnvSchema.parse({
+    ...getPublicEnv(),
+    SUPABASE_SERVICE_ROLE_KEY: process.env.SUPABASE_SERVICE_ROLE_KEY,
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    RESEND_FROM_EMAIL: process.env.RESEND_FROM_EMAIL,
+    TURNSTILE_SECRET_KEY: process.env.TURNSTILE_SECRET_KEY,
+    RAZORPAY_KEY_ID: process.env.RAZORPAY_KEY_ID,
+    RAZORPAY_KEY_SECRET: process.env.RAZORPAY_KEY_SECRET,
+    RAZORPAY_WEBHOOK_SECRET: process.env.RAZORPAY_WEBHOOK_SECRET,
+    WHATSAPP_CLOUD_API_TOKEN: process.env.WHATSAPP_CLOUD_API_TOKEN,
+    WHATSAPP_PHONE_NUMBER_ID: process.env.WHATSAPP_PHONE_NUMBER_ID,
+    WHATSAPP_WEBHOOK_VERIFY_TOKEN: process.env.WHATSAPP_WEBHOOK_VERIFY_TOKEN,
+    WHATSAPP_APP_SECRET: process.env.WHATSAPP_APP_SECRET,
+    GEMINI_API_KEY: process.env.GEMINI_API_KEY,
+    BACKUP_SIGNING_SECRET: process.env.BACKUP_SIGNING_SECRET,
+    UPSTASH_REDIS_REST_URL: process.env.UPSTASH_REDIS_REST_URL,
+    UPSTASH_REDIS_REST_TOKEN: process.env.UPSTASH_REDIS_REST_TOKEN,
+  });
+}
+src/lib/features.ts
+TypeScript
+import { PLAN_DEFINITIONS } from "@/config/plans";
+import type { ClientConfig, FeatureKey } from "@/types/client";
+
+export class FeatureDisabledError extends Error {
+  public readonly statusCode = 403;
+  public readonly feature: FeatureKey;
+  public readonly clientId: string;
+
+  constructor(clientId: string, feature: FeatureKey) {
+    super(`Feature '${feature}' is not enabled for client ${clientId}`);
+    this.name = "FeatureDisabledError";
+    this.feature = feature;
+    this.clientId = clientId;
+  }
+}
+
+/**
+ * Single source of truth for plan + per-client override feature flags.
+ * Safe to use in both UI components and server routes.
+ */
+export function hasFeature(
+  client: Pick<ClientConfig, "id" | "plan" | "status" | "featureOverrides">,
+  feature: FeatureKey
+): boolean {
+  if (client.status !== "active") {
+    return false;
+  }
+  const override = client.featureOverrides[feature];
+  if (typeof override === "boolean") {
+    return override;
+  }
+  return PLAN_DEFINITIONS[client.plan].features.includes(feature);
+}
+
+/**
+ * Server-side enforcement helper. Throws FeatureDisabledError (HTTP 403)
+ * when a client attempts to use a gated capability.
+ */
+export function assertFeature(
+  client: Pick<ClientConfig, "id" | "plan" | "status" | "featureOverrides">,
+  feature: FeatureKey
+): void {
+  if (!hasFeature(client, feature)) {
+    throw new FeatureDisabledError(client.id, feature);
+  }
+}
+
+export function getPageLimit(client: Pick<ClientConfig, "plan">): number | null {
+  return PLAN_DEFINITIONS[client.plan].maxPages;
+}
+
+export function getGalleryLimit(client: Pick<ClientConfig, "plan">): number | null {
+  return PLAN_DEFINITIONS[client.plan].maxGalleryPhotos;
+}
+src/lib/tenant.ts
+TypeScript
+import type { CSSProperties } from "react";
+import type { ClientConfig } from "@/types/client";
+
+export function buildThemeCssVariables(theme: ClientConfig["theme"]): CSSProperties {
+  return {
+    "--color-primary": theme.primaryColor,
+    "--color-secondary": theme.secondaryColor,
+    "--color-accent": theme.accentColor,
+    "--color-bg": theme.backgroundColor,
+    "--color-text": theme.textColor,
+    "--font-heading": theme.fontHeading,
+    "--font-body": theme.fontBody,
+  } as CSSProperties;
+}
+
+export function buildWhatsAppUrl(phoneDigits: string, message: string): string {
+  const clean = phoneDigits.replace(/\D/g, "");
+  return `https://wa.me/${clean}?text=${encodeURIComponent(message)}`;
+}
+
+export function resolveTenantHost(hostHeader: string | null): string | null {
+  if (!hostHeader) return null;
+  return hostHeader.split(":")[0]?.toLowerCase() ?? null;
+}
+src/components/interactive/BaseInteractive.tsx
+TypeScript
+"use client";
+
+import React from "react";
+import { motion } from "framer-motion";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Pagination, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import "swiper/css/navigation";
+import type { InteractiveProps } from "@/types/interactive";
+import { buildWhatsAppUrl } from "@/lib/tenant";
+
+/**
+ * Swappable placeholder interactive section.
+ * Drop in any custom component implementing InteractiveProps with zero other changes.
+ */
+export function BaseInteractive({
+  businessName,
+  tagline,
+  heroHeadline,
+  heroSubheading,
+  heroImages,
+  services,
+  primaryCta,
+  secondaryCta,
+  whatsappNumber,
+  whatsappPrefillMessage,
+  theme,
+}: InteractiveProps) {
+  const whatsappHref = buildWhatsAppUrl(whatsappNumber, whatsappPrefillMessage);
+
+  return (
+    <section
+      aria-label={`${businessName} hero`}
+      className="relative overflow-hidden rounded-2xl border p-6 md:p-10"
+      style={{
+        backgroundColor: theme.backgroundColor,
+        color: theme.textColor,
+        borderColor: "rgba(0,0,0,0.1)",
+      }}
+    >
+      <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+          className="space-y-5"
+        >
+          <p
+            className="text-xs font-semibold uppercase tracking-widest"
+            style={{ color: theme.accentColor }}
+          >
+            {tagline}
+          </p>
+          <h1
+            className="text-3xl font-bold tracking-tight sm:text-5xl"
+            style={{ fontFamily: theme.fontHeading, color: theme.primaryColor }}
+          >
+            {heroHeadline}
+          </h1>
+          <p className="text-base opacity-85 sm:text-lg" style={{ fontFamily: theme.fontBody }}>
+            {heroSubheading}
+          </p>
+
+          <div className="flex flex-wrap gap-3 pt-2">
+            <a
+              href={primaryCta.href}
+              className="rounded-lg px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95"
+              style={{ backgroundColor: theme.primaryColor }}
+            >
+              {primaryCta.label}
+            </a>
+            <a
+              href={secondaryCta.href}
+              className="rounded-lg border px-5 py-3 text-sm font-semibold transition hover:opacity-90"
+              style={{ borderColor: theme.secondaryColor, color: theme.secondaryColor }}
+            >
+              {secondaryCta.label}
+            </a>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg px-5 py-3 text-sm font-semibold text-white transition hover:opacity-95"
+              style={{ backgroundColor: "#16a34a" }}
+            >
+              WhatsApp
+            </a>
+          </div>
+
+          {services.length > 0 && (
+            <ul className="grid grid-cols-1 gap-2 pt-3 sm:grid-cols-2">
+              {services.slice(0, 4).map((svc) => (
+                <li key={svc.id} className="rounded-lg border border-black/10 p-3 text-sm">
+                  <div className="flex items-center justify-between gap-2 font-semibold">
+                    <span>{svc.title}</span>
+                    {svc.priceInr !== null && <span>₹{svc.priceInr}</span>}
+                  </div>
+                  <p className="mt-1 text-xs opacity-75">{svc.shortDescription}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </motion.div>
+
+        <div className="w-full overflow-hidden rounded-xl">
+          {heroImages.length > 0 ? (
+            <Swiper
+              modules={[Autoplay, Pagination, Navigation]}
+              autoplay={{ delay: 4000, disableOnInteraction: false }}
+              pagination={{ clickable: true }}
+              navigation
+              className="aspect-[4/3] w-full"
+            >
+              {heroImages.map((img, idx) => (
+                <SwiperSlide key={`${img.url}-${idx}`}>
+                  <img
+                    src={img.url}
+                    alt={img.alt}
+                    className="h-full w-full object-cover"
+                    loading={idx === 0 ? "eager" : "lazy"}
+                  />
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <div className="flex aspect-[4/3] items-center justify-center bg-black/5 text-sm opacity-70">
+              No hero images configured yet
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  );
+}
+src/app/layout.tsx
+TypeScript
+import React from "react";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "SMB Platform",
+  description: "Multi-tenant website platform for local Indian businesses",
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en">
+      <body className="min-h-screen antialiased">{children}</body>
+    </html>
+  );
+}
+3. SQL Migrations
+None in Phase 1 (full Postgres schema, RLS policies, and seed data begin in Phase 2).
+
+4. .env Variables Needed (.env.example)
+Code snippet
+# Supabase (Free tier)
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+
+# Email (Resend free tier)
+RESEND_API_KEY=
+RESEND_FROM_EMAIL=noreply@example.com
+
+# Spam Protection (Cloudflare Turnstile free tier)
+NEXT_PUBLIC_TURNSTILE_SITE_KEY=
+TURNSTILE_SECRET_KEY=
+
+# Payments (Razorpay - pay-per-transaction, no fixed monthly fee)
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+
+# WhatsApp Cloud API (Pro - Meta conversation/template pricing applies)
+WHATSAPP_CLOUD_API_TOKEN=
+WHATSAPP_PHONE_NUMBER_ID=
+WHATSAPP_WEBHOOK_VERIFY_TOKEN=
+WHATSAPP_APP_SECRET=
+
+# AI Report (Gemini API - check free/paid quota in AI Studio)
+GEMINI_API_KEY=
+
+# Rate limiting (Optional Upstash Redis free tier)
+UPSTASH_REDIS_REST_URL=
+UPSTASH_REDIS_REST_TOKEN=
+
+# Analytics (Umami/Plausible free/self-hosted or optional GA4)
+NEXT_PUBLIC_ANALYTICS_PROVIDER=none
+NEXT_PUBLIC_ANALYTICS_SCRIPT_URL=
+NEXT_PUBLIC_ANALYTICS_WEBSITE_ID=
+NEXT_PUBLIC_GA4_MEASUREMENT_ID=
+
+# Monitoring & Backups
+NEXT_PUBLIC_SENTRY_DSN=
+BACKUP_SIGNING_SECRET=
+I must provide
+Supabase project URL, anon key, and service-role key (server-only).
+
+Resend verified sender domain/email.
+
+Cloudflare Turnstile site + secret keys (for Growth/Pro public forms).
+
+Razorpay, WhatsApp Cloud API, and Gemini API keys (only needed when activating Pro features).
+
+5. Short Test Checklist
+[ ] pnpm typecheck passes with zero errors.
+
+[ ] Calling hasFeature(standardClient, "online_booking") returns false.
+
+[ ] Calling hasFeature(standardClient, "online_booking") with featureOverrides: { online_booking: true } returns true.
+
+[ ] Calling assertFeature(standardClient, "razorpay_payments") throws FeatureDisabledError.
+
+[ ] Calling getServerEnv() inside a browser context throws immediately.
+
+Type next when you're ready for Phase 2: Database schema, SQL migrations, RLS policies, seed data.
+
+I want to creat one demo website with all the features required. For this
+
+
+
+Navodaya Diagnostics
+
+4.1(171)‧Diagnostic center in Doddaballapura Taluk, Karnataka‧Open
+
+Overview
+
+Services
+
+Reviews
+
+Photos
+
+About
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+View all
+
+Call
+
+Directions
+
+WhatsApp
+
+Share
+
+Save
+
+Navodaya Diagnostics is a longtime local diagnostic center in Doddaballapura (founded in 2012) known for combining imaging and pathology under one roof at budget-friendly rates.
+
+
+
+Services & Offerings
+
+Imaging & Cardiac: CT scans, ultrasound and color Doppler, digital X-ray, and ECG.
+
+Lab & Pathology: Computerized lab work, blood and fluid testing, and bundled checkup packages (including Thyrocare-linked panels).
+
+
+
+Atmosphere, Accessibility & Reviews
+
+Facilities: Listings highlight wheelchair-accessible entry, seating, washrooms, elevator access, and parking.
+
+
+
+What Visitors Mention: Reviewers generally rate it around 4.1–4.2 stars, pointing to clean upkeep, timely reports, lower pricing than many alternatives, and polite care from Dr. Muniraju and the staff.
+
+
+
+For current test pricing and package details, check the Navodaya Diagnostics listing on Justdial or the Navodaya Diagnostics profile on Diagnostic Centres.
+
+If you're planning a visit, sharing:
+
+The specific scan or lab test you need
+
+Any fasting or prep instructions your doctor gave
+
+can help me flag what to confirm with the front desk first (such as slot availability or whether home collection is offered).
+
+This is for informational purposes only. For medical advice or diagnosis, consult a professional. AI responses may include mistakes. Learn more
+
+
+
+
+
+
+
+
+
+Understand this they have many services. So make this and give me use this broo any skills and give me this make one demo website
+
+Got it—let's build a working, copy-paste-ready demo website for Navodaya Diagnostics (Doddaballapura Taluk, Karnataka) using the multi-tenant InteractiveProps + hasFeature() contract from Phase 1, with searchable/categorized diagnostics (CT, Ultrasound & Color Doppler, Digital X-Ray, ECG, Lab & Pathology, Thyrocare-linked panels), prep/fasting notes, WhatsApp/Call/Directions actions, and accessibility highlights.
+
+(Quick note on skills: the skills loaded in this context are PowerPoint/deck skills, not web-app skills, so they aren't used here—and we can also create a reusable user:web_code_canvas or Next.js demo straight from the code below.)
+
+1. Client Config & Seed Data (src/data/navodaya-diagnostics.ts)
+TypeScript
+import type { ClientConfig } from "@/types/client";
+import type { InteractiveProps } from "@/types/interactive";
+
+export interface DiagnosticService {
+  id: string;
+  category: "Imaging & Cardiac" | "Lab & Pathology" | "Packages";
+  name: string;
+  prepNote: string;
+  turnaround: string;
+  priceInr: number | null; // null = confirm at front desk
+  fastingRequired: boolean;
+}
+
+export const NAVODAYA_CLIENT: ClientConfig = {
+  id: "11111111-1111-4111-8111-111111111111",
+  name: "Navodaya Diagnostics",
+  slug: "navodaya-diagnostics",
+  domain: null,
+  plan: "pro",
+  status: "active",
+  timezone: "Asia/Kolkata",
+  defaultLocale: "en",
+  languages: ["en", "kn", "hi"],
+  phone: "+918027620000", // Replace with verified front-desk number
+  email: "frontdesk@navodayadiagnostics.example",
+  address: "Doddaballapura Taluk, Karnataka, India",
+  geoLat: 13.2257,
+  geoLng: 77.575,
+  whatsappNumber: "918027620000", // Digits only for wa.me
+  instagramHandle: null,
+  googlePlaceId: null,
+  googleReviewUrl: null,
+  gscVerificationMeta: null,
+  socialLinks: {},
+  theme: {
+    primaryColor: "#0f4c81",
+    secondaryColor: "#0d9488",
+    accentColor: "#f59e0b",
+    backgroundColor: "#f8fafc",
+    textColor: "#0f172a",
+    fontHeading: "Inter, system-ui, sans-serif",
+    fontBody: "Inter, system-ui, sans-serif",
+    logoUrl: null,
+    faviconUrl: null,
+  },
+  featureOverrides: {},
+};
+
+export const NAVODAYA_SERVICES: DiagnosticService[] = [
+  {
+    id: "ct-scan",
+    category: "Imaging & Cardiac",
+    name: "CT Scans",
+    prepNote: "Confirm contrast instructions & prior reports with front desk.",
+    turnaround: "Same day",
+    priceInr: null,
+    fastingRequired: false,
+  },
+  {
+    id: "usg-doppler",
+    category: "Imaging & Cardiac",
+    name: "Ultrasound & Color Doppler",
+    prepNote: "Abdominal scans may require fasting; pelvic scans may require full bladder.",
+    turnaround: "Same day",
+    priceInr: null,
+    fastingRequired: true,
+  },
+  {
+    id: "digital-xray",
+    category: "Imaging & Cardiac",
+    name: "Digital X-Ray",
+    prepNote: "Remove metallic items before imaging; inform staff if pregnant.",
+    turnaround: "Within hours",
+    priceInr: null,
+    fastingRequired: false,
+  },
+  {
+    id: "ecg",
+    category: "Imaging & Cardiac",
+    name: "ECG (Electrocardiogram)",
+    prepNote: "No fasting required; rest 5 minutes prior to recording.",
+    turnaround: "Immediate",
+    priceInr: null,
+    fastingRequired: false,
+  },
+  {
+    id: "lab-pathology",
+    category: "Lab & Pathology",
+    name: "Computerized Lab, Blood & Fluid Testing",
+    prepNote: "Verify lipid/glucose fasting window with doctor or reception.",
+    turnaround: "Same / next day",
+    priceInr: null,
+    fastingRequired: true,
+  },
+  {
+    id: "thyrocare-panels",
+    category: "Packages",
+    name: "Bundled Checkup Packages (Thyrocare-linked panels)",
+    prepNote: "Morning sample preferred; confirm home collection availability.",
+    turnaround: "24–48 hrs",
+    priceInr: null,
+    fastingRequired: true,
+  },
+];
+
+export const NAVODAYA_INTERACTIVE_PROPS: InteractiveProps = {
+  clientId: NAVODAYA_CLIENT.id,
+  businessName: NAVODAYA_CLIENT.name,
+  tagline: "Serving Doddaballapura since 2012 • 4.1★ (171 reviews)",
+  heroHeadline: "Imaging & Pathology Under One Roof",
+  heroSubheading:
+    "CT scans, ultrasound & color Doppler, digital X-ray, ECG, computerized lab tests, and Thyrocare-linked packages at budget-friendly rates.",
+  heroImages: [
+    {
+      url: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=1200&q=80",
+      alt: "Diagnostic imaging and clinical care environment",
+    },
+    {
+      url: "https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&w=1200&q=80",
+      alt: "Laboratory testing and pathology workflow",
+    },
+  ],
+  services: NAVODAYA_SERVICES.map((s) => ({
+    id: s.id,
+    title: s.name,
+    shortDescription: s.prepNote,
+    priceInr: s.priceInr,
+    durationMinutes: null,
+    bookingHref: `#book-${s.id}`,
+  })),
+  primaryCta: { label: "Browse Tests & Prep", href: "#services" },
+  secondaryCta: { label: "Get Directions", href: "#visit" },
+  whatsappNumber: NAVODAYA_CLIENT.whatsappNumber,
+  whatsappPrefillMessage:
+    "Hello Navodaya Diagnostics, I would like to confirm slot availability and prep instructions.",
+  theme: NAVODAYA_CLIENT.theme,
+  locale: "en",
+};
+2. Demo Page Component (src/components/demos/NavodayaDemoPage.tsx)
+TypeScript
+"use client";
+
+import React, { useMemo, useState } from "react";
+import { BaseInteractive } from "@/components/interactive/BaseInteractive";
+import {
+  NAVODAYA_CLIENT,
+  NAVODAYA_INTERACTIVE_PROPS,
+  NAVODAYA_SERVICES,
+  type DiagnosticService,
+} from "@/data/navodaya-diagnostics";
+import { hasFeature } from "@/lib/features";
+import { buildThemeCssVariables, buildWhatsAppUrl } from "@/lib/tenant";
+
+type CategoryFilter = "All" | DiagnosticService["category"];
+
+export function NavodayaDemoPage() {
+  const [category, setCategory] = useState<CategoryFilter>("All");
+  const [query, setQuery] = useState("");
+  const [selectedService, setSelectedService] = useState<string>("CT Scans");
+  const [patientName, setPatientName] = useState("");
+  const [patientPhone, setPatientPhone] = useState("");
+  const [fastingConfirmed, setFastingConfirmed] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [submittedRef, setSubmittedRef] = useState<string | null>(null);
+
+  const filteredServices = useMemo(() => {
+    return NAVODAYA_SERVICES.filter((item) => {
+      const matchesCat = category === "All" || item.category === category;
+      const matchesText =
+        !query.trim() ||
+        item.name.toLowerCase().includes(query.toLowerCase()) ||
+        item.prepNote.toLowerCase().includes(query.toLowerCase());
+      return matchesCat && matchesText;
+    });
+  }, [category, query]);
+
+  const mapsSearchUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+    `${NAVODAYA_CLIENT.name} ${NAVODAYA_CLIENT.address}`
+  )}`;
+
+  function handleQuickRequest(e: React.FormEvent) {
+    e.preventDefault();
+    if (!consentGiven) return;
+    const ref = `ND-${Date.now().toString().slice(-6)}`;
+    setSubmittedRef(ref);
+  }
+
+  return (
+    <div
+      style={buildThemeCssVariables(NAVODAYA_CLIENT.theme)}
+      className="min-h-screen bg-slate-50 text-slate-900"
+    >
+      {/* Top Bar */}
+      <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
+          <div>
+            <p className="text-base font-bold text-[#0f4c81]">{NAVODAYA_CLIENT.name}</p>
+            <p className="text-xs text-slate-600">{NAVODAYA_CLIENT.address}</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 text-sm">
+            {hasFeature(NAVODAYA_CLIENT, "click_to_call") && (
+              <a
+                href={`tel:${NAVODAYA_CLIENT.phone}`}
+                className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100"
+              >
+                Call
+              </a>
+            )}
+            <a
+              href={mapsSearchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg border border-slate-300 px-3 py-1.5 font-medium hover:bg-slate-100"
+            >
+              Directions
+            </a>
+            {hasFeature(NAVODAYA_CLIENT, "whatsapp_floating") && (
+              <a
+                href={buildWhatsAppUrl(
+                  NAVODAYA_CLIENT.whatsappNumber,
+                  `Hi ${NAVODAYA_CLIENT.name}, I need help with ${selectedService}.`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-emerald-600 px-3 py-1.5 font-medium text-white hover:bg-emerald-700"
+              >
+                WhatsApp
+              </a>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="mx-auto max-w-6xl space-y-10 px-4 py-8">
+        {/* Swappable Interactive Hero */}
+        <BaseInteractive {...NAVODAYA_INTERACTIVE_PROPS} />
+
+        {/* Overview & Accessibility */}
+        <section className="grid gap-4 md:grid-cols-3">
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0f4c81]">
+              About & Care
+            </h2>
+            <p className="mt-2 text-sm text-slate-700">
+              Established in 2012 in Doddaballapura, combining imaging and pathology under one
+              roof. Visitors highlight timely reports, clean upkeep, and care from Dr. Muniraju and
+              staff.
+            </p>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-[#0d9488]">
+              Accessibility & Facilities
+            </h2>
+            <ul className="mt-2 space-y-1 text-sm text-slate-700">
+              <li>• Wheelchair-accessible entry & elevator access</li>
+              <li>• Patient seating, washrooms & parking</li>
+              <li>• Confirm fasting & home collection at reception</li>
+            </ul>
+          </div>
+          <div className="rounded-xl border border-slate-200 bg-white p-5">
+            <h2 className="text-sm font-semibold uppercase tracking-wide text-amber-600">
+              Pricing & Transparency
+            </h2>
+            <p className="mt-2 text-sm text-slate-700">
+              Current test rates and Thyrocare-linked package prices are confirmed at the front desk
+              or via listing profiles—no unverified prices are displayed.
+            </p>
+          </div>
+        </section>
+
+        {/* Searchable Service Catalog */}
+        <section id="services" className="space-y-4">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900">Tests, Scans & Packages</h2>
+              <p className="text-sm text-slate-600">
+                Filter by department or search for fasting/prep guidance.
+              </p>
+            </div>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search CT, Doppler, X-Ray, ECG, Thyrocare..."
+              aria-label="Search diagnostic services"
+              className="w-full rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-sm sm:w-72"
+            />
+          </div>
+
+          <div className="flex flex-wrap gap-2">
+            {(["All", "Imaging & Cardiac", "Lab & Pathology", "Packages"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                onClick={() => setCategory(tab)}
+                className={`rounded-full px-4 py-1.5 text-sm font-medium transition ${
+                  category === tab
+                    ? "bg-[#0f4c81] text-white"
+                    : "border border-slate-300 bg-white text-slate-700 hover:bg-slate-100"
+                }`}
+              >
+                {tab}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredServices.map((svc) => (
+              <article
+                key={svc.id}
+                className="flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-5"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="rounded bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-700">
+                      {svc.category}
+                    </span>
+                    {svc.fastingRequired && (
+                      <span className="rounded bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-800">
+                        Check Fasting
+                      </span>
+                    )}
+                  </div>
+                  <h3 className="text-lg font-semibold text-slate-900">{svc.name}</h3>
+                  <p className="text-sm text-slate-600">{svc.prepNote}</p>
+                  <p className="text-xs text-slate-500">Typical turnaround: {svc.turnaround}</p>
+                </div>
+                <div className="mt-4 flex items-center justify-between border-t border-slate-100 pt-3">
+                  <span className="text-xs font-medium text-slate-600">Rate: Front-desk quote</span>
+                  <a
+                    href="#request-slot"
+                    onClick={() => setSelectedService(svc.name)}
+                    className="rounded-lg bg-[#0d9488] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-95"
+                  >
+                    Confirm Slot
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* Slot & Prep Confirmation Form (DPDP consent-aware) */}
+        <section
+          id="request-slot"
+          className="rounded-2xl border border-slate-200 bg-white p-6 md:p-8"
+        >
+          <h2 className="text-xl font-bold text-slate-900">
+            Request Slot & Prep Confirmation
+          </h2>
+          <p className="mt-1 text-sm text-slate-600">
+            Share your test and contact details so reception can confirm timing, fasting rules, or
+            home sample collection.
+          </p>
+
+          <form onSubmit={handleQuickRequest} className="mt-5 grid gap-4 md:grid-cols-2">
+            <label className="space-y-1 text-sm">
+              <span className="font-medium">Test / Scan</span>
+              <select
+                value={selectedService}
+                onChange={(e) => setSelectedService(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2"
+              >
+                {NAVODAYA_SERVICES.map((s) => (
+                  <option key={s.id} value={s.name}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            <label className="space-y-1 text-sm">
+              <span className="font-medium">Patient / Attendant Name</span>
+              <input
+                required
+                value={patientName}
+                onChange={(e) => setPatientName(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2"
+                placeholder="Full name"
+              />
+            </label>
+
+            <label className="space-y-1 text-sm">
+              <span className="font-medium">Mobile / WhatsApp Number</span>
+              <input
+                required
+                type="tel"
+                value={patientPhone}
+                onChange={(e) => setPatientPhone(e.target.value)}
+                className="w-full rounded-lg border border-slate-300 px-3 py-2"
+                placeholder="+91 9XXXXXXXXX"
+              />
+            </label>
+
+            <div className="flex flex-col justify-center gap-2 text-sm">
+              <label className="flex items-center gap-2">
+                <input
+                  type="checkbox"
+                  checked={fastingConfirmed}
+                  onChange={(e) => setFastingConfirmed(e.target.checked)}
+                />
+                <span>I will check fasting / contrast prep with reception</span>
+              </label>
+              <label className="flex items-center gap-2">
+                <input
+                  required
+                  type="checkbox"
+                  checked={consentGiven}
+                  onChange={(e) => setConsentGiven(e.target.checked)}
+                />
+                <span>Consent to contact me via WhatsApp/call for this enquiry (DPDP)</span>
+              </label>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 md:col-span-2">
+              <button
+                type="submit"
+                className="rounded-lg bg-[#0f4c81] px-5 py-2.5 text-sm font-semibold text-white hover:opacity-95"
+              >
+                Submit Enquiry
+              </button>
+              <a
+                href={buildWhatsAppUrl(
+                  NAVODAYA_CLIENT.whatsappNumber,
+                  `Enquiry for ${selectedService}. Patient: ${patientName || "N/A"}, Phone: ${
+                    patientPhone || "N/A"
+                  }, Fasting checked: ${fastingConfirmed ? "Yes" : "No"}`
+                )}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-emerald-700"
+              >
+                Send via WhatsApp
+              </a>
+            </div>
+          </form>
+
+          {submittedRef && (
+            <p className="mt-4 rounded-lg bg-emerald-50 p-3 text-sm text-emerald-900">
+              Demo enquiry recorded (Ref: <strong>{submittedRef}</strong>). Wire this submit handler
+              to your Phase 6 booking/lead API route for persistence.
+            </p>
+          )}
+        </section>
+
+        {/* Visit & Disclaimer */}
+        <footer id="visit" className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-600">
+          <p className="font-semibold text-slate-800">{NAVODAYA_CLIENT.name}</p>
+          <p className="mt-1">
+            {NAVODAYA_CLIENT.address} •{" "}
+            <a href={mapsSearchUrl} target="_blank" rel="noopener noreferrer" className="underline">
+              Open in Google Maps
+            </a>
+          </p>
+          <p className="mt-2">
+            Informational demo only. For medical advice, diagnosis, or current test pricing, consult
+            a qualified clinician or confirm directly with the front desk.
+          </p>
+        </footer>
+      </main>
+    </div>
+  );
+}
+3. Route Entry (src/app/demo/navodaya/page.tsx)
+TypeScript
+import React from "react";
+import { NavodayaDemoPage } from "@/components/demos/NavodayaDemoPage";
+
+export default function NavodayaDemoRoute() {
+  return <NavodayaDemoPage />;
+}
+Before Going Live (I Must Provide)
+Official front-desk phone & WhatsApp number (digits with country code, e.g., 91...) and exact street address/Google Place ID for Navodaya Diagnostics.
+
+Confirmed test/package rates (if the clinic wants prices published) and server-side /api/leads + Turnstile wiring from Phases 3 & 6.
+
+Type next whenever you want Phase 2: Database schema, SQL migrations, RLS policies, seed data.
+
+Creat one single html file and give me
+
+Your HTML file is ready
+
+HTML icon
+navodaya-diagnostics-demo
+ HTML 
+You can open navodaya-diagnostics-demo.html directly in any browser—no build step or server is needed. It includes:
+
+Header & Mobile Floating Bar: One-tap Call, Google Maps Directions, WhatsApp (prefilled message), and an English / ಕನ್ನಡ language toggle.
+
+Interactive Hero Slider: Highlights Imaging & Cardiac, Lab & Pathology / Thyrocare-linked panels, and accessibility features.
+
+Overview & Facilities: Founded in 2012, 4.1★ (171 reviews) summary, Dr. Muniraju & staff mention, wheelchair-accessible entry/elevator/seating/washrooms/parking, and front-desk pricing transparency note.
+
+Searchable Service Catalog: Filter tabs (All, Imaging & Cardiac, Lab & Pathology, Packages) plus live search across CT Scans, Ultrasound & Color Doppler, Digital X-Ray, ECG, Computerized Lab / Blood & Fluid Testing, and Thyrocare-linked checkup packages, with fasting/prep reminders.
+
+Slot & Prep Enquiry Form: Pre-selects a clicked service, includes a honeypot spam field and DPDP-aware consent checkbox, generates a local demo reference ID, and offers a one-click Send via WhatsApp button.
+
+Before publishing: Replace the placeholder phone/WhatsApp number (+918027620000 / 918027620000) inside the file with Navodaya Diagnostics' verified front-desk number.
+
+I want make website like this so help me help plan and make one demo with all details
+
+Here is the visual plan based on your reference screenshots, followed by the complete single-file HTML demo.
+
+Visual & Layout Plan (Mapped to Your References)
+Color & Surface System: Soft clinical mint-white canvas (#f4f8f7), crisp white cards, deep forest-teal primary (#0b4f4a), and bright cyan-teal accent (#0ea5a4)—matching the Helix, AERIS, and Careplus Medical aesthetics in your screenshots.
+
+Hero + Floating Quick-Booking Bar: Split hero with a live status pill, clean typography, a right-side clinical highlight card with glassmorphic badges, and an inline Department → Scan/Test → Date → Check Slot bar right below the hero.
+
+Dark Trust Stats Band: High-contrast dark-teal strip highlighting 2012 (established), 4.1★ (171 reviews), 6+ core divisions, and 100% wheelchair-accessible.
+
+Numbered 01 / 02 / 03 Pillars: Clean three-column breakdown for Imaging & Cardiac, Lab & Pathology, and Accessible & Budget-Friendly Care.
+
+Searchable Test Catalog: Pill filters (All, Imaging & Cardiac, Lab & Pathology, Packages), live search, fasting badges, turnaround times, and one-click Confirm Slot buttons that prefill the booking form.
+
+4-Step Visit Flow + Accessibility Split: Minimal-waiting 4-step patient journey paired with a dedicated facilities checklist (wheelchair entry, elevator, seating, washrooms, parking).
+
+Reviews + Front-Desk Booking Section: Local visitor feedback cards (highlighting Dr. Muniraju, clean upkeep, timely reports, and budget-friendly rates), followed by a dark-teal booking block with a DPDP-aware consent checkbox, honeypot spam trap, English/ಕನ್ನಡ toggle, and one-tap WhatsApp / Call floating buttons.
+
+Download & Preview the Demo
+HTML icon
+navodaya-diagnostics-modern
+ HTML 
+Open navodaya-diagnostics-modern.html directly in any browser (desktop or mobile) to test the quick-booking bar, category filters, search, Kannada toggle, and WhatsApp prefill. Before publishing live, replace the placeholder phone/WhatsApp number (+918027620000 / 918027620000) with Navodaya Diagnostics' verified front-desk number.
+
+Would you like to swap in real photos of the center/equipment next, or move on to Phase 2 (Supabase database schema & RLS) of the multi-tenant platform?
+
+Design number section that need to be in website and and also use claymorprism and glasmaoroprism and first give details what all what all section we are including and place any animation and alls ection and etc
+
+Here is the complete section-by-section website blueprint, including a dedicated Numbers / Trust Impact section, a Claymorphism + Glassmorphism visual system, and the exact animations planned for every section of Navodaya Diagnostics.
+
+1. Visual Design System: Claymorphism + Glassmorphism
+Using both styles works best when each has a clear role so the site feels modern and medical-grade rather than cluttered:
+
+Glassmorphism (Structure, Overlays & Floating Controls):
+
+Semi-transparent frosted surfaces (rgba(255, 255, 255, 0.58)), backdrop-filter: blur(16px), and a crisp 1px white specular edge (rgba(255, 255, 255, 0.75)).
+
+Layered over soft, slowly drifting ambient pastel-teal and sky-blue mesh orbs so the frosted glass effect is visibly alive.
+
+Used for: Sticky Navbar, Floating Quick-Booking Bar, Numbers/Stats strip, Lightbox/Modals, and Floating WhatsApp/Call dock.
+
+Claymorphism (Tactile Cards, Icons & Buttons):
+
+Soft, inflated 3D surfaces with generous corner radius (24px–32px), subtle pastel tint, an outer drop shadow, and two inner shadows (top-left bright highlight + bottom-right soft depth shadow).
+
+Used for: Service cards, 3D-style icon badges, Department filter pills, Step badges, Review cards, and primary CTA buttons (which physically "squish" inward on click).
+
+2. Spotlight: The "Numbers / Trust Impact" Section Design
+Instead of generic fake stats, this section turns Navodaya Diagnostics' real credibility into a high-impact visual band right below the Hero:
+
+Metric Card	Animated Value	Label & Subtext	Visual Treatment
+Card 1	2012 → 14+ Yrs	Serving Doddaballapura (Established 2012)	Frosted Glass container with a floating Clay calendar/clock badge
+Card 2	0.0 → 4.1★	Patient Rating (Across 171+ public reviews)	Frosted Glass card with animated gold star fill + Clay star icon
+Card 3	0 → 6+	Core Divisions (CT, USG/Doppler, X-Ray, ECG, Lab, Packages)	Frosted Glass card with Clay pulse/scan icon
+Card 4	0% → 100%	Accessible Facility (Wheelchair entry, elevator, parking)	Frosted Glass card with Clay accessibility shield
+Numbers Section Animations:
+
+Scroll-Triggered Count-Up: Numbers animate smoothly from 0 to their final value (14+, 4.1, 171+, 6+, 100%) using IntersectionObserver + requestAnimationFrame easing when the user scrolls into view.
+
+Ambient Glass Shimmer: A subtle diagonal light sweep passes across the glass cards on hover, while the embedded clay icon gently bobs (translateY).
+
+3. Complete Website Sections & Animation Map (11 Sections)
+#	Section	Content & Features Included	Style Layer	Animations & Micro-Interactions
+1	Glassmorphic Sticky Header	Logo mark, quick links (Services, Packages, Reviews, Visit, Book), English / ಕನ್ನಡ toggle, Call & Confirm Slot CTA	Glass bar + Clay CTA pill	Shrinks & deepens blur on scroll; active nav indicator slides smoothly
+2	Interactive Split Hero	Live "Open" status dot, headline, Doddaballapura Est. 2012 badge, Imaging + Pathology visual showcase card, floating rating chip	Glass hero canvas over animated mesh orbs + Clay CTA buttons & 3D-feel badges	Staggered fade-up entrance; slow floating ambient orbs; subtle 3D parallax/hover tilt on the hero visual card
+3	Quick-Booking Glass Bar	Inline bar overlapping hero bottom: Department → Scan/Test → Preferred Date → Check Slot	Glass floating bar + Clay "Check Slot" button	Smoothly scrolls to booking form and highlights the pre-selected test with a pulse ring
+4	Numbers / Trust Impact Band	4 animated metric cards (14+ Yrs, 4.1★ / 171+, 6+ Divisions, 100% Accessible)	Glass cards over deep-teal gradient + Clay icon medallions	Scroll-triggered count-up numbers, staggered card pop-in, hover glass sheen
+5	3 Pillars ("01 / 02 / 03")	01 Imaging & Cardiac, 02 Lab & Pathology, 03 Accessible & Budget-Friendly Care (Dr. Muniraju & team)	Clay inflated cards with recessed number stamps	Scroll-reveal stagger (left-to-right); soft 3D lift on hover
+6	Searchable Services & Prep Catalog	Live search bar + filter pills (All, Imaging & Cardiac, Lab & Pathology, Packages). Covers CT Scans, Ultrasound & Color Doppler, Digital X-Ray, ECG, Computerized Lab/Blood/Fluid, and Thyrocare-linked panels with Fasting badges & turnaround times	Clay filter pills & service cards + Glass search input	Smooth filter fade/scale transition; tactile press-in on clay pills; card hover elevation
+7	4-Step Visit Flow + Accessibility Panel	Left: 4-step patient journey (Pick Test → Confirm Prep → Visit Accessible Center → Timely Reports). Right: Facility checklist (wheelchair entry, elevator, washrooms, seating, parking)	Clay step badges & cards + Glass facility overlay panel	Sequential timeline reveal on scroll; animated checkmarks on facility items
+8	Patient Reviews & Rating Summary	4.1–4.2★ summary badge + visitor feedback highlights (clean upkeep, timely reports, lower pricing, Dr. Muniraju & staff) + Google Review button	Glass rating summary card + Clay testimonial cards	Gentle horizontal marquee or staggered fade-in; hover lift on review cards
+9	FAQ Accordion (Prep & Pricing)	Collapsible answers: fasting rules, how to confirm live rates/Justdial/front desk, home collection enquiry, wheelchair/elevator access	Clay accordion pills	Smooth height & chevron rotation animation
+10	Slot & Prep Confirmation Form + Map	Left: Address, Google Maps embed/directions link, front-desk call & WhatsApp. Right: Form (Test, Name, Phone, Date, Doctor Prep Note, honeypot anti-spam, India DPDP consent) + Send via WhatsApp	Glass form container inside dark-teal section + Clay submit & WhatsApp buttons	Input focus glow, tactile button squish, animated success confirmation banner
+11	Footer + Floating Mobile Dock	NAP details (Name, Address, Phone), disclaimer, quick links + fixed bottom-right Call and WhatsApp floating pill dock	Glass floating dock + Clay action pills	Subtle pulse ring on WhatsApp button; dock fades in smoothly after hero scroll
+4. Animation & Performance Guardrails
+60fps GPU-Only Properties: All animations use transform and opacity (never animating width, top, or margin) so it stays smooth on budget Android phones.
+
+Scroll-Triggered Once: Elements animate cleanly via IntersectionObserver as you scroll down without re-triggering annoyingly.
+
+Accessibility: Respects @media (prefers-reduced-motion: reduce) so motion-sensitive users get a clean, static experience automatically.
+
+Would you like to add or adjust any section in this list (for example, adding a Photo Gallery or Offer/Health Checkup Banner), or should I go ahead and generate the complete single-file HTML demo with this exact Claymorphism + Glassmorphism design and all animations working?
+
+See the deiang content and also i also gave you the content features that need dto be in this right so check and see let's deagin and make the website Canva and make website full website
+
+Your full single-file interactive website for Navodaya Diagnostics is ready:
+
+HTML icon
+navodaya-diagnostics-full
+ HTML 
+What Was Built (Combining Your References, Palette & Features)
+Exact Blue Color Palette: Styled using #021024, #052659, #5483B3, #7DA0CA, and #C1E8FF across the dark clinical bands, clay surfaces, glass panels, and drifting ambient background orbs.   
+39724.png
+
+Claymorphism + Glassmorphism UI: Frosted translucent sticky navbar, floating hero badges, glassmorphic numbers cards, and floating mobile dock paired with tactile 3D claymorphic service cards, filter pills, and buttons.
+
+Layout Flow from Your Reference Designs:
+
+Dismissible top announcement/checkup banner and sticky glass header with an English / ಕನ್ನಡ language toggle.
+
+Split Hero with live "Open" badge, 4.1★ (171 Reviews) trust row, floating clinical feature pills, and a 5-card "How Can We Help You?" quick-action strip.   
+39723.png
++ 1
+
+Animated Numbers / Trust Impact Band: Scroll-triggered count-up metrics (14+ Years since 2012, 4.1★ rating across 171+ reviews, 6+ core divisions, 100% accessible center).   
+39723.png
++ 1
+
+Searchable Services & Prep Catalog: Live search + clay filter tabs (All, Imaging & Cardiac, Lab & Pathology, Packages) covering CT Scans, Ultrasound & Color Doppler, Digital X-Ray, ECG, Computerized Lab / Blood & Fluid Testing, and Thyrocare-linked panels with fasting badges and turnaround times.
+
+3-Column "Why Choose Us" + Front-Desk Help Split: Mission card, checklist (Dr. Muniraju & polite staff, budget-friendly rates, timely reports, clean upkeep), and direct Call/WhatsApp help card.   
+39723.png
+
+Dark Facilities & Accessibility Showcase: Wheelchair entry, elevator access, patient seating, washrooms, and visitor parking.   
+39722.png
+
+Reviews, FAQ Accordion & Interactive Booking + Google Map: Time-slot picker, honeypot spam field, India DPDP consent checkbox, downloadable .ics calendar reminder, Send via WhatsApp prefill, embedded Google Map, JSON-LD DiagnosticLab schema, and clickable Privacy/Terms modals.
+
+Note on Canva (@canva)
+Canva's generator is built for visual collateral (posters, flyers, social posts, presentations, and docs) rather than live interactive JavaScript websites, which is why the full interactive site is delivered as navodaya-diagnostics-full.html above. If you'd like to bring this into Canva as well, we can either:
+
+Generate matching Canva marketing assets (a QR poster, clinic flyer, or Instagram launch post for Navodaya Diagnostics)—just let me know if you want to use one of your Canva Brand Kits.
+
+Import the site into Canva once you host navodaya-diagnostics-full.html on a public HTTPS link (e.g., Netlify or GitHub Pages).
+
+Before publishing live, replace the placeholder phone/WhatsApp number (+918027620000 / 918027620000) inside the file with Navodaya Diagnostics' verified front-desk number.
+
+Also use some some images like present in given pic
+
+Your updated single-file website with full diagnostic imagery is ready:
+
+HTML icon
+navodaya-diagnostics-visual
+ HTML 
+Images & Visual Sections Added
+Photo Hero with Floating Glass Badges: Clinical laboratory specialist photo on the right with three gently bobbing frosted-glass feature cards (Imaging + Pathology, Accessible Center, 4.1★ Trusted Care) and a trust avatar stack on the left.
+
+Photo-Backed Services Catalog: All 6 diagnostic cards (CT Scans, Ultrasound & Color Doppler, Digital X-Ray, ECG, Computerized Lab / Blood & Fluid Testing, and Thyrocare-Linked Checkup Packages) now feature top photo banners with smooth hover zoom, category tags, and fasting badges.
+
+3-Column "Why Choose Us" + Mission Photo Card: Clean clinic hallway photo with a frosted-glass Our Mission Since 2012 overlay on the left, the checklist in the middle, and a Front-Desk Support card with a medical reception photo on the right.
+
+Dark Photo Facilities Showcase: 5 photo-backed cards across the dark navy band (Imaging Suite, Computerized Lab, Wheelchair & Lift, Patient Seating, and Visitor Parking).
+
+Diagnostic Prep & Health Tips: 3 photo-backed article cards covering blood-test fasting rules, ultrasound/CT preparation, and bundled Thyrocare-linked panels.   
+39723.png
++ 1
+
+All interactive features from the previous version—your exact blue palette (#021024, #052659, #5483B3, #7DA0CA, #C1E8FF), Claymorphism + Glassmorphism styling, animated Numbers count-up band, English/ಕನ್ನಡ toggle, slot picker, .ics calendar download, WhatsApp prefill, and embedded Google Map—are preserved inside navodaya-diagnostics-visual.html.   
+39724.png
++ 1
+
+When you're ready to replace the stock photos with actual photos of Navodaya Diagnostics (exterior, reception, CT/USG room, Dr. Muniraju), just swap the src="..." URLs or drop local image paths into the same slots.
+
+add also i want you to add the pic of hospital so keep some hospital pic also and broo thsi is kind of hospital demo pice so remove the name of nova daya and keep location etc same section and also add soem opening animation landing page with creative
+
+Your hospital & diagnostics demo website is ready:
+
+HTML icon
+hospital-diagnostics-demo
+ HTML 
+What Changed in This Version
+Creative Opening Landing Animation: Opens with a full-screen deep-navy (#021024 → #052659) glassmorphic curtain featuring a popping claymorphic + medical emblem, an animated glowing ECG heartbeat line drawing across the screen, a smooth progress bar, a Skip → button, and an upward curtain wipe that triggers a staggered entrance for the hero content (automatically disabled if prefers-reduced-motion is enabled).
+
+Hospital Demo Branding (No Specific Clinic Name): Replaced the previous center name everywhere (title, schema, hero, modals, .ics download, WhatsApp messages, and Kannada toggle) with a clean demo brand—ArogyaCare Hospital & Diagnostics—while keeping Doddaballapura Taluk, Karnataka and the exact same section structure.
+
+Hospital Photography Added:
+
+Hero Stage: Full hospital exterior building photo paired with floating frosted-glass badges (Hospital + Diagnostics, 100% Accessible, 4.2★ Patient Care).
+
+Dedicated Hospital Campus Showcase: New split section featuring a modern hospital wing/reception photo alongside 4 quick highlight tiles (24/7 Care Desk, Experienced Team, Modern Equipment, Budget-Friendly).
+
+Why Choose Us & Support Cards: Hospital facade photo behind the frosted-glass Our Mission Since 2012 card, plus a medical care/emergency photo in the 24/7 Front-Desk Support card.
+
+Dark Facilities Band: Updated to lead with the Hospital Building photo alongside Imaging Suite, Computerized Lab, Patient Lounge, and Visitor Parking.
+
+All interactive features—Claymorphism + Glassmorphism styling in your exact blue palette (#021024, #052659, #5483B3, #7DA0CA, #C1E8FF), animated Numbers count-up strip, searchable/filterable service catalog, FAQ accordion, English/ಕನ್ನಡ toggle, slot picker, .ics calendar export, WhatsApp prefill, and embedded Doddaballapura map—are included in hospital-diagnostics-demo.html.   
+39724.png
++ 1
+
+Would you like to add a Doctors / Specialists carousel card section (like the one in your Anaverse reference) or move on to Phase 2 (Supabase database schema & RLS) of the platform?
+
+That text above it it is like cfully compressed broo like it do not look good see that. Agra the plus symbol is kid compress
+
+Good catch—on narrow mobile screens, the navbar buttons were squeezing the logo box horizontally and forcing the hospital title onto 5 lines inside a fixed 74px height, which clipped the top and squished the + badge (and the green live dot inside the status pill).   
+hospital-diagnostics-demo.html
++ 1
+
+Here is the fixed single-file HTML:
+
+HTML icon
+hospital-diagnostics-demo
+ HTML 
+What Was Fixed
+Un-squished + Logo & Green Status Dot: Added flex-shrink: 0 and min-width to .brand-icon and .live-dot so both stay crisp squares/circles at every screen width.
+
+No More Clipped Header Text: Replaced the fixed height: 74px on .nav-inner with min-height: 62px and vertical padding, and added min-width: 0 + single-line text-overflow: ellipsis on .brand-text.
+
+Mobile-Sized Navbar Controls: Scaled the + icon (34px), title (0.9rem), and right-side buttons (padding: 8px 11px; font-size: 0.74rem) below 640px, and hid the long subtitle below 400px so the whole top bar stays on one clean row.
+
+Replace your index.html with this updated file and push it to GitHub Pages—the mobile header will sit cleanly on one line now.
+
+if i sell this how much will they give me for this website
+
+As a standalone, single-file static website (customized with their real photos, phone number, and domain), a local clinic or diagnostic center in a peri-urban town like Doddaballapura will realistically pay ₹5,000 – ₹10,000. In central Bengaluru, the same design and feature set can sell for ₹10,000 – ₹18,000.
+
+The exact price depends on whether you sell just the HTML file or bundle it as a finished business solution:
+
+What You Deliver	Tier-2 / Outskirts (e.g., Doddaballapura)	Metro (e.g., Central Bengaluru)	Recurring Fee (Optional)
+Static Site Only (Customized HTML/CSS/JS, hosted on Netlify/GitHub Pages, no domain)	₹3,500 – ₹6,000	₹7,000 – ₹10,000	₹0
+Standard Launch Package (This exact site + real photos + .in domain + SSL + Google Maps/GBP link + WhatsApp setup)	₹7,000 – ₹12,000	₹12,000 – ₹20,000	₹500 – ₹1,000 / mo (edits & upkeep)
+Growth Package (Adds real database booking, double-booking lock, owner dashboard, Google Reviews sync)	₹15,000 – ₹25,000	₹25,000 – ₹40,000	₹1,500 – ₹2,500 / mo
+Pro Package (Adds Razorpay deposits, WhatsApp Cloud API reminders, income tracker, AI monthly report)	₹25,000 – ₹40,000	₹45,000 – ₹75,000+	₹3,000 – ₹5,000 / mo
+How to Get the Higher End of That Range (₹10k–₹12k for This Demo)
+Sell the outcome, not the design: Local clinic owners don't care about Claymorphism or animations. Pitch it as a 24/7 digital reception desk that answers fasting/prep questions automatically, sends structured enquiries straight to their WhatsApp, and helps them rank better on Google Maps.
+
+Demo the English / ಕನ್ನಡ toggle live on their phone: Most local diagnostic centers in Karnataka don't have a bilingual site. Flipping the language right in front of the owner immediately separates you from ₹2,000 template sellers.
+
+Bundle the .in domain and Google Business Profile link: Buying a .in domain costs you ~₹600–₹800/year, and hosting on Cloudflare Pages/Netlify/GitHub Pages is free. Packaging "Website + Custom Domain + WhatsApp Booking + Google Maps Setup" makes ₹9,000–₹10,000 feel like a bargain.
+
+Anchor with a monthly maintenance plan: Offer a simple ₹500–₹800/month plan to update test prices, festival health-checkup banners, and doctor timings so you build recurring income instead of just one-time cash.
+
+Right now, your biggest leverage is that you already have a live link you can open on a clinic owner's phone during a walk-in pitch. Are you planning to pitch this static version to local clinics first to get quick cash flow, or build out the Supabase backend (Phase 2) before pitching?
+
+consider  only our file       
+
+For just this single HTML file (customized with a clinic's real name, photos, phone/WhatsApp number, and map—no backend, no admin panel), here is what buyers will realistically pay:
+
+Buyer Type	Realistic Price
+Small clinic / lab in a Tier-2/3 town (e.g., Doddaballapura)	₹3,000 – ₹6,000 (most deals close around ₹4,000–₹5,000)
+Clinic / hospital in a metro (e.g., Bengaluru)	₹6,000 – ₹10,000 (up to ₹12,000 if you connect their custom domain)
+Sold as a template to another freelancer / agency	₹1,500 – ₹3,000
+Why it caps around ₹6,000–₹10,000 (and not higher):
+
+What adds real value: The design looks custom and modern, the ECG intro + scroll animations feel premium, the English / ಕನ್ನಡ toggle is rare for local clinics, and the WhatsApp prefill + .ics calendar reminder + Google Map + JSON-LD SEO work immediately with zero server cost.
+
+What limits the price: Because it is a single static file, submitted bookings aren't saved in a database (they only trigger a local confirmation + WhatsApp message), and the clinic owner cannot edit text, prices, or photos themselves without asking you to edit the HTML.
+
+
+hospital-diagnostics-demo.html
+How to get ₹6,000+ instead of ₹3,000 for this exact file:
+Never hand over just an .html file—clinic owners don't know what to do with it. Deploy it for free (GitHub Pages / Netlify / Cloudflare Pages), connect their .in domain (they pay the ~₹700 domain fee), and swap in 5–6 real photos you click of their actual building and reception on your phone. That single extra hour turns a ₹3,000 file into a ₹6,000–₹8,000 finished website.
+
+how much will they give me
+
+For this exact file—once you swap in a clinic's real name, phone number, photos, and put it live online—you will realistically get ₹4,000 – ₹7,000 from a local clinic/diagnostic center in Doddaballapura, or ₹8,000 – ₹12,000 in central Bengaluru.
+
+How to Quote It (Because They Will Negotiate)
+Quote ₹8,500 – ₹9,500 for a local clinic in Doddaballapura, expecting to close at ₹6,000 – ₹7,000 (including free hosting on GitHub Pages/Netlify + connecting their .in domain, which they pay ~₹700/yr for).
+
+Quote ₹12,000 – ₹15,000 in Bengaluru, expecting to close at ₹9,000 – ₹12,000.
+
+Add ₹500 – ₹800/month as an optional upkeep fee for updating test prices, offer banners, and timings.
+
+3 Things in This Exact File That Will Affect Your Price
+If you show this file as-is during a pitch, an attentive owner will spot three gaps that could push them to bargain you down to ₹3,000:
+
+Incomplete Kannada toggle: Clicking ಕನ್ನಡ currently translates the promo bar, navbar, hero, and services heading, while the service cards, numbers band, FAQs, and booking form stay in English. Finishing those strings makes the bilingual feature genuinely sellable.
+
+External Unsplash stock photos: All photos are linked from images.unsplash.com, which is fine for a demo, but for a paid handover you should replace them with 5–6 real photos of their hospital/lab stored locally so images load fast and never break.
+
+Demo placeholders still wired in: The phone/WhatsApp number (+91 80 2762 0000), generic Doddaballapura Taluk map pin, and client-side-only form submission (which creates a local AC- reference and opens WhatsApp rather than saving to a database) need to be updated with their real details—and you should clearly position the form as "WhatsApp Instant Booking" so they don't expect a backend dashboard at this price.   
+hospital-diagnostics-demo (1).html
+
+If you want to push the price from ₹6,000 up to ₹15,000–₹25,000, the single highest-value upgrade is adding a real database + simple owner login where they can view bookings and edit prices themselves. Want me to finish the full Kannada translation on this file first so your demo is 100% pitch-ready?
+
+
+
+
+
+
+
+Gemini is AI and can make mistakes.
+
+Evaluating hospital financial valuation
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -307,13 +2148,16 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      height: 74px;
+      gap: 12px;
+      min-height: 72px;
+      padding: 10px 0;
     }
-    .brand { display: flex; align-items: center; gap: 11px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
     .brand-icon {
       width: 40px;
       height: 40px;
+      min-width: 40px;
+      flex-shrink: 0;
       border-radius: 13px;
       background: linear-gradient(145deg, var(--navy-800), var(--blue-500));
       color: #fff;
@@ -321,16 +2165,31 @@
       place-items: center;
       font-weight: 800;
       font-size: 1.25rem;
+      line-height: 1;
       box-shadow: var(--clay-btn-shadow);
     }
+    .brand-text { min-width: 0; }
     .brand-text strong {
       display: block;
       font-size: 1.02rem;
       font-weight: 800;
       color: var(--navy-950);
       letter-spacing: -0.02em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
-    .brand-text span { display: block; font-size: 0.72rem; color: var(--muted); font-weight: 600; }
+    .brand-text span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
     .nav-links {
       display: flex;
       align-items: center;
@@ -418,6 +2277,8 @@
     .live-dot {
       width: 8px;
       height: 8px;
+      min-width: 8px;
+      flex-shrink: 0;
       border-radius: 50%;
       background: #16a34a;
       box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
@@ -1022,11 +2883,22 @@
       .numbers-grid, .services-grid, .tips-grid, .reviews-grid, .footer-grid { grid-template-columns: repeat(2, 1fr); }
     }
     @media (max-width: 640px) {
+      .container { padding: 0 14px; }
+      .nav-inner { min-height: 62px; padding: 8px 0; gap: 8px; }
+      .brand { gap: 8px; }
+      .brand-icon { width: 34px; height: 34px; min-width: 34px; border-radius: 10px; font-size: 1.1rem; }
+      .brand-text strong { font-size: 0.9rem; }
+      .brand-text span { font-size: 0.66rem; }
+      .nav-actions { gap: 6px; flex-shrink: 0; }
+      .nav-actions .btn { padding: 8px 11px !important; font-size: 0.74rem; }
       .hero-glass { padding: 24px 18px; }
       .floating-badges-col { position: static; max-width: none; padding: 14px; background: rgba(2,16,36,0.38); }
       .quick-strip, .numbers-grid, .services-grid, .fac-grid, .tips-grid, .reviews-grid, .form-grid, .footer-grid, .campus-mini-grid { grid-template-columns: 1fr; }
       .booking-wrap { padding: 22px 16px; }
       .search-glass { max-width: none; }
+    }
+    @media (max-width: 400px) {
+      .brand-text span { display: none; }
     }
   </style>
 </head>
@@ -1948,3 +3820,5 @@
   </script>
 </body>
 </html>
+hospital-diagnostics-demo.html
+Displaying hospital-diagnostics-demo.html.
